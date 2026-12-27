@@ -1,0 +1,74 @@
+{
+  "exp_id": "exp_20261227_125438_f2dd6b",
+  "title": "500 nm kinetic retry - 120 s timeout - position unverified",
+  "analysis": {
+    "baseline_mode": "none",
+    "peak_window_nm": [
+      365.0,
+      395.0
+    ],
+    "notes": ""
+  },
+  "runs": [
+    {
+      "run_id": "run_ca6620db",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "No numeric sample from PTHCLG: ['BUSY', 'READY']",
+      "params": {
+        "mode": null,
+        "kind": "kinetic",
+        "role": "sample",
+        "port": "COM12",
+        "baud": 9600,
+        "eht": 300.0,
+        "eta_s_per_tick": 0.05,
+        "start_lambda": 400.0,
+        "end_lambda": 800.0,
+        "step_lambda": 1.0,
+        "target_lambda": 500.0,
+        "zero_offset_nm": 0.0,
+        "sample_interval_s": 1.0,
+        "duration_s": 30.0,
+        "allow_simulation": false,
+        "skip_prelock": true,
+        "already_locked": true,
+        "wavelength_locked": true,
+        "locked_steps": 5000,
+        "offset_applied": true
+      },
+      "positioning": {
+        "port": "COM12",
+        "steps": 5000,
+        "echoed_steps": [
+          5000
+        ],
+        "lines": [
+          "BUSY",
+          "5000",
+          "READY"
+        ],
+        "elapsed_s": 1.093,
+        "mechanical_position_verified": false,
+        "controller_acknowledged": true,
+        "target_lambda_nm": 500.0,
+        "zero_offset_nm": 0.0,
+        "effective_lambda_nm": 500.0,
+        "locked_at": 129282.2445802
+      },
+      "kinetic_replies": [
+        {
+          "request_s": 0.0,
+          "response_s": 86.807,
+          "lines": [
+            "BUSY",
+            "READY"
+          ]
+        }
+      ],
+      "points": []
+    }
+  ]
+}

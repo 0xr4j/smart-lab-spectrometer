@@ -1,0 +1,4234 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Smart Lab • Spectroscopy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #edf2f5;
+      color: #173145;
+      font:
+        14px/1.45 "Segoe UI",
+        sans-serif;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      background: #102c40;
+      color: white;
+      padding: 17px 3%;
+    }
+    header b {
+      font-size: 19px;
+      letter-spacing: 0.3px;
+    }
+    header svg {
+      width: 35px;
+    }
+    header span {
+      color: #95e4d1;
+    }
+    a {
+      color: #086f75;
+      font-weight: 600;
+    }
+    header a {
+      color: #d9e8ee;
+    }
+    main {
+      max-width: 1560px;
+      margin: auto;
+      padding: 20px 3%;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    section,
+    details {
+      background: white;
+      border: 1px solid #d6e1e7;
+      border-radius: 13px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 7px #102c4005;
+    }
+    h2,
+    h3,
+    p {
+      margin: 0 0 10px;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    h3,
+    summary {
+      font-weight: 650;
+      font-size: 15px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    label,
+    small {
+      display: block;
+      font-size: 12px;
+      color: #52697b;
+    }
+    label {
+      font-weight: 600;
+      margin: 9px 0;
+    }
+    select,
+    input,
+    textarea,
+    button {
+      border: 1px solid #cad8df;
+      background: white;
+      color: #132f44;
+      padding: 9px;
+      border-radius: 7px;
+      font: inherit;
+      min-width: 0;
+      max-width: 100%;
+    }
+    label > * {
+      width: 100%;
+      margin-top: 4px;
+      font-size: 14px;
+    }
+    button {
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e1f3f2;
+      color: #124b50;
+    }
+    button:disabled {
+      opacity: 0.46;
+      cursor: default;
+    }
+    .primary {
+      background: #00756c;
+      color: white;
+      border-color: #00756c;
+      flex: 1;
+    }
+    .danger {
+      color: #a73528;
+    }
+    .pair,
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .metrics {
+      grid-template-columns: repeat(4, 1fr);
+      margin: 15px 0;
+    }
+    .metrics div {
+      background: #f1f6f8;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .metrics b {
+      font:
+        600 19px/1.6 Consolas,
+        monospace;
+    }
+    canvas {
+      width: 100%;
+      height: 340px;
+      display: block;
+      cursor: crosshair;
+    }
+    nav {
+      margin-bottom: 15px;
+    }
+    nav select {
+      flex: 1;
+    }
+    .push {
+      margin-left: auto;
+    }
+    .warn {
+      color: #8a5009;
+      background: #fff6df;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+    #status {
+      font-weight: 600;
+      color: #04685e;
+      overflow-wrap: anywhere;
+    }
+    #fault {
+      color: #aa3427;
+      white-space: pre-wrap;
+    }
+    #cursor {
+      font: 13px Consolas;
+      min-height: 20px;
+    }
+    #live {
+      color: #a4352c;
+    }
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+    input[type="checkbox"] {
+      width: auto;
+    }
+    details p {
+      margin-top: 10px;
+    }
+    progress {
+      width: 100%;
+      accent-color: #087873;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid teal;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+      canvas {
+        height: 270px;
+      }
+    }
+    body {
+      background: linear-gradient(155deg, #e5eef5, #f3f6fa 45%, #e3f3f1);
+      min-height: 100vh;
+      color: #14263b;
+    }
+    header {
+      background: linear-gradient(110deg, #0a1728, #112c40);
+      padding: 14px 3%;
+      position: relative;
+    }
+    header:after {
+      content: "";
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        #8664ff,
+        #489aff,
+        #43efdc,
+        #bbf158,
+        #ffc65c,
+        #fa6d79
+      );
+      position: absolute;
+      inset: auto 0 0;
+    }
+    header a {
+      font-size: 13px;
+      text-decoration: none;
+      padding: 6px;
+    }
+    header a:hover {
+      text-decoration: underline;
+    }
+    .brand,
+    nav b {
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .brand {
+      border-left: 1px solid #547086;
+      padding-left: 14px;
+      color: #b4c7dc;
+    }
+    #link {
+      padding: 5px 12px;
+      background: #ffffff0c;
+      border: 1px solid #ffffff30;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #dbecfa;
+    }
+    #link.open {
+      background: #1ce6b516;
+      color: #80ffdb;
+      border-color: #35e7c04d;
+    }
+    #link.open:before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #5ef2ca;
+      border-radius: 100%;
+      margin-right: 7px;
+      box-shadow: 0 0 9px #55eabb;
+    }
+    main {
+      padding-top: 17px;
+    }
+    section,
+    details {
+      box-shadow: 0 4px 14px #132e4908;
+      border-color: #d4dfe9;
+    }
+    .devices {
+      display: grid;
+      grid-template-columns: 0.91fr 1.09fr;
+      gap: 14px;
+    }
+    .devices section,
+    .deviceTitle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .devices section {
+      padding: 13px 16px;
+      flex-wrap: wrap;
+      margin: 0;
+    }
+    .deviceTitle svg {
+      width: 36px;
+      height: 36px;
+      padding: 6px;
+      border-radius: 10px;
+      background: #ddf8f2;
+      stroke: #007d71;
+      stroke-width: 1.7;
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .external svg {
+      background: #eeebff;
+      stroke: #6749db;
+    }
+    .devices .row {
+      gap: 6px;
+    }
+    .devices select,
+    .devices button,
+    nav button,
+    nav select,
+    #scale {
+      font-size: 13px;
+      padding: 8px 11px;
+    }
+    .devices button:disabled {
+      opacity: 0.67;
+    }
+    #rescan {
+      font: 20px/1 "Segoe UI";
+      padding: 6px 10px;
+    }
+    #attach {
+      background: #5b46cf;
+      color: white;
+      border-color: #5b46cf;
+    }
+    #attach:enabled:hover {
+      background: #4536ab;
+    }
+    #accessory {
+      padding: 8px 14px;
+      margin: 8px 0 15px;
+      background: #f8faff;
+    }
+    #accessory summary {
+      font-size: 13px;
+      color: #453a99;
+    }
+    #telemetry {
+      margin-left: 12px;
+      font-weight: 500;
+      color: #58667a;
+    }
+    #release {
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    #boardState.online {
+      color: #006d60;
+    }
+    nav {
+      gap: 8px;
+    }
+    nav b {
+      color: #506376;
+      margin-right: 6px;
+    }
+    nav select {
+      background: #ffffffa8;
+    }
+    input,
+    select,
+    textarea,
+    button {
+      transition:
+        border-color 0.15s,
+        background 0.15s;
+    }
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: #839aad;
+    }
+    article,
+    aside,
+    .devices section {
+      min-width: 0;
+    }
+    article > section {
+      background: linear-gradient(140deg, #102638, #0c192b 65%);
+      border-color: #12293e;
+      color: white;
+      box-shadow: 0 10px 25px #0a21351c;
+    }
+    #scale {
+      background: #20354b;
+      color: #d9ebf9;
+      border-color: #3c5368;
+    }
+    #status,
+    #live {
+      color: #67e5cb;
+      font-size: 13px;
+    }
+    #fault {
+      color: #ffab9f;
+    }
+    .metrics div {
+      background: #ffffff08;
+      border: 1px solid #ffffff14;
+      padding: 9px 14px;
+    }
+    .metrics b {
+      font-size: 22px;
+      letter-spacing: -0.8px;
+    }
+    .metrics small,
+    #meta {
+      color: #aec2d7;
+    }
+    #max {
+      color: #65f5d1;
+    }
+    #at {
+      color: #ffc578;
+    }
+    #cursor {
+      color: #bad0e3;
+      font-size: 12px;
+    }
+    .warn {
+      background: #ffbc5710;
+      color: #ffda9f;
+      border-left: 3px solid #e9af5c;
+      margin-bottom: 0;
+    }
+    canvas {
+      height: clamp(270px, 37vh, 440px);
+    }
+    .primary {
+      background: #006d62;
+    }
+    #start {
+      padding: 12px;
+    }
+    aside .row + small {
+      margin-top: 9px;
+    }
+    @media (max-width: 1150px) {
+      .devices section {
+        align-content: space-between;
+      }
+      .devices fieldset {
+        width: 100%;
+      }
+      .devices select {
+        flex: 1;
+      }
+    }
+    @media (max-width: 880px) {
+      .devices {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .devices fieldset {
+        width: auto;
+      }
+      .grid {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 0;
+      }
+      article,
+      aside {
+        width: 100%;
+      }
+      header .push {
+        margin: 0;
+      }
+      nav select {
+        flex-basis: 65%;
+      }
+      header {
+        gap: 8px;
+      }
+    }
+    @media (max-width: 540px) {
+      .devices fieldset {
+        width: 100%;
+      }
+      .devices section,
+      section {
+        padding: 12px;
+      }
+      .devices select {
+        padding: 8px 4px;
+      }
+      .devices button {
+        padding: 8px;
+      }
+      #scale {
+        margin: 0;
+      }
+      header .brand {
+        display: none;
+      }
+      #accessory summary span {
+        display: block;
+      }
+      .metrics {
+        gap: 6px;
+      }
+      .metrics div {
+        padding: 7px;
+      }
+      nav b {
+        display: none;
+      }
+    }
+    #accessory[open] {
+      background: white;
+      padding: 16px;
+    }
+    #accessory summary {
+      font-size: 15px;
+    }
+    #readouts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+    #readouts div {
+      border-radius: 9px;
+      padding: 11px;
+      background: #11283d;
+      color: #7df5d7;
+    }
+    #readouts small {
+      color: #bccfdf;
+    }
+    #readouts b {
+      font:
+        600 16px/1.8 Consolas,
+        monospace;
+    }
+    #outputs .row {
+      gap: 7px;
+    }
+    #outputs input {
+      width: 125px;
+    }
+    #off {
+      background: #922f35;
+      color: white;
+    }
+    #limits {
+      margin: 8px 0;
+    }
+    #auxNote {
+      margin: 10px 0;
+      color: #506376;
+    }
+    #home {
+      color: #6142ab;
+    }
+    #telemetry {
+      overflow-wrap: anywhere;
+    }
+    body {
+      background: linear-gradient(118deg, #f1f5fb, #eaf0f8 55%, #e4f4f4);
+      font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+    }
+    header {
+      background:
+        radial-gradient(ellipse at 35% 110%, #214862, transparent 56%), #091929;
+    }
+    header b {
+      letter-spacing: -0.5px;
+      font-size: 21px;
+    }
+    article > section {
+      background:
+        radial-gradient(ellipse at 100% 0%, #1c354e, transparent 48%), #0c1a2c;
+      box-shadow: 0 14px 32px #10233a24;
+    }
+    .metrics div {
+      border-top: 2px solid #5996d7;
+    }
+    .metrics div:nth-child(2) {
+      border-top-color: #55dbc6;
+    }
+    .metrics div:nth-child(3) {
+      border-top-color: #fab760;
+    }
+    .metrics div:nth-child(4) {
+      border-top-color: #b7a0ff;
+    }
+    .metrics b {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(18px, 1.7vw, 27px);
+    }
+    .eyebrow,
+    footer span {
+      font: 600 11px "Segoe UI";
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: #8fb0cf;
+    }
+    .eyebrow:before {
+      content: "";
+      display: inline-block;
+      background: #6de1cc;
+      width: 16px;
+      height: 2px;
+      vertical-align: middle;
+      margin-right: 7px;
+    }
+    #expand {
+      border: 1px solid #54738d;
+      background: #193147;
+      color: #cff4ff;
+      font-size: 12px;
+      padding: 5px 10px;
+      margin-bottom: 8px;
+    }
+    #name {
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+    .focus .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .focus aside {
+      display: none;
+    }
+    .focus #graph {
+      height: 55vh;
+    }
+    .syncSetup {
+      border: 1px solid #d6dff4;
+      background: #f4f7ff;
+      border-radius: 10px;
+      margin: 12px 0;
+      padding: 1px 10px;
+    }
+    .syncSetup > label {
+      color: #344993;
+      font-size: 13px;
+    }
+    .syncSetup input[type="checkbox"] {
+      accent-color: #5245bd;
+    }
+    #syncOptions {
+      padding-bottom: 9px;
+    }
+    .pair > * {
+      min-width: 0;
+    }
+    #timeline {
+      border-top: 1px solid #344960;
+      padding-top: 15px;
+      margin-top: 12px;
+    }
+    #timeline small,
+    #coverage {
+      color: #b6cbe0;
+    }
+    #trackTitle {
+      color: #b8a7ff;
+    }
+    #auxTrace {
+      height: 140px;
+      cursor: default;
+    }
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 2px;
+      color: #475d76;
+      border-top: 1px solid #c6d5e6;
+    }
+    .credits {
+      font-weight: 600;
+      color: #18324c;
+    }
+    .credits span {
+      margin-right: 14px;
+      color: #536b82;
+    }
+    .credits em {
+      color: #068276;
+      margin: 0 6px;
+    }
+    @media (max-width: 600px) {
+      #name {
+        font-size: 18px;
+      }
+      .credits {
+        font-size: 13px;
+      }
+      .focus article {
+        width: 100%;
+      }
+    }
+    :root {
+      --ink: #10100e;
+      --paper: #f5f4ef;
+      --warm: #dfddd0;
+      --fire: #ff4c1e;
+    }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        14px/1.42 Arial,
+        sans-serif;
+    }
+    header {
+      background: #080808;
+      gap: 15px;
+      padding: 18px 3%;
+      border-bottom: 0;
+    }
+    header:after {
+      display: none;
+    }
+    .iris {
+      width: 55px;
+      height: 55px;
+      background:
+        radial-gradient(
+          circle,
+          #ff5225 0 5%,
+          #080808 6% 33%,
+          transparent 34% 67%,
+          #080808 68%
+        ),
+        repeating-conic-gradient(#eee 0 1deg, transparent 1deg 10deg);
+      border-radius: 50%;
+    }
+    .wordmark {
+      font: bold 37px/1 Arial;
+      letter-spacing: -2px;
+    }
+    .wordmark i {
+      font-style: normal;
+      color: var(--fire);
+    }
+    header .brand,
+    header a {
+      color: #f6f4e8;
+    }
+    header a:hover {
+      color: #ff7958;
+    }
+    header #link.open,
+    #link {
+      background: transparent;
+      color: #eeeade;
+      border-color: #78776e;
+    }
+    #link.open:before {
+      background: #ff6336;
+      box-shadow: none;
+    }
+    main {
+      max-width: 1680px;
+      padding: 18px 3%;
+    }
+    .grid {
+      grid-template-columns: 315px minmax(0, 1fr);
+      gap: 18px;
+    }
+    section,
+    details,
+    .devices section,
+    #accessory,
+    #accessory[open] {
+      background: #fffefa;
+      box-shadow: none;
+      border: 1px solid #c9c8be;
+      border-radius: 3px;
+    }
+    .devices {
+      gap: 0;
+      background: var(--warm);
+    }
+    .devices section {
+      background: transparent;
+      border: 0;
+      padding: 14px 16px;
+    }
+    .devices .external {
+      border-left: 1px solid #aaa89c;
+    }
+    .deviceTitle b {
+      font-size: 16px;
+      letter-spacing: -0.4px;
+    }
+    .deviceTitle svg,
+    .external svg {
+      background: #151512;
+      stroke: #fffef9;
+      border-radius: 50%;
+    }
+    .external svg {
+      stroke: #ff7049;
+    }
+    #accessory {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid #aaa89c;
+      margin-top: 0;
+      padding: 11px 4px;
+    }
+    #accessory summary,
+    #telemetry,
+    #auxNote,
+    #home,
+    #boardState.online {
+      color: #24231e;
+    }
+    #readouts div {
+      background: #111;
+      color: #ff734a;
+      border-radius: 3px;
+    }
+    #readouts small {
+      color: #eee;
+    }
+    select,
+    input,
+    textarea,
+    nav select {
+      background: #fffefa;
+      border: 1px solid #c1bfb4;
+      color: #131312;
+      border-radius: 3px;
+    }
+    button,
+    #expand,
+    #attach {
+      border: 1px solid #272621;
+      color: black;
+      background: transparent;
+      border-radius: 30px;
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 500;
+      padding: 9px 13px;
+    }
+    button:hover:enabled,
+    #attach:enabled:hover {
+      background: #1d1d1a;
+      color: white;
+    }
+    #attach,
+    .primary,
+    #saveAnalysis {
+      background: var(--fire);
+      color: #0a0906;
+      border-color: var(--fire);
+      font-weight: 600;
+    }
+    #attach:disabled {
+      background: #eae9df;
+      color: #55544e;
+      border-color: #89877d;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline-color: #fb653a;
+    }
+    label,
+    small,
+    nav b {
+      color: #4e4d46;
+    }
+    label {
+      margin: 10px 0;
+    }
+    input[type="checkbox"],
+    .syncSetup input[type="checkbox"],
+    progress {
+      accent-color: var(--fire);
+    }
+    aside h2,
+    .work h2,
+    #name {
+      font-weight: 500;
+      font-size: 29px;
+      letter-spacing: -1.3px;
+      margin-bottom: 5px;
+    }
+    .kicker,
+    .eyebrow,
+    .brand,
+    footer span,
+    nav b {
+      font:
+        11px/1.5 Consolas,
+        monospace;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .kicker {
+      color: #b33510;
+      margin-bottom: 4px;
+    }
+    #baud {
+      width: 76px;
+      padding: 8px;
+    }
+    #specLink .row {
+      gap: 6px;
+    }
+    #specLink button {
+      padding: 8px 11px;
+    }
+    article > section:first-child {
+      background: #090909;
+      color: #f1efe5;
+      border: 0;
+      box-shadow: none;
+      border-radius: 3px;
+      padding: 20px 23px;
+    }
+    article .work {
+      background: #fffefa;
+      color: #111;
+      box-shadow: none;
+      border: 1px solid #c9c8be;
+    }
+    #status,
+    .eyebrow,
+    #cursor,
+    #meta,
+    #coverage,
+    #timeline small {
+      color: #d5d1c5;
+    }
+    #status {
+      font:
+        12px Consolas,
+        monospace;
+      margin-top: 6px;
+    }
+    #live,
+    #trackTitle {
+      color: #ff7449;
+    }
+    .eyebrow:before {
+      background: var(--fire);
+    }
+    #expand {
+      border-color: #89877e;
+      color: white;
+      font-size: 12px;
+    }
+    #expand:hover:enabled {
+      background: #fff;
+      color: #111;
+    }
+    #scale,
+    .plotbar select {
+      background: #171715;
+      border-color: #52524c;
+      color: #fffdf7;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+    .plotbar,
+    .triplet {
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .plotbar label,
+    .triplet label {
+      flex: 1;
+      min-width: 130px;
+      margin: 6px 0;
+    }
+    .plotbar label {
+      color: #d9d6cb;
+    }
+    .plotbar label:last-child {
+      flex: 0 1 95px;
+      min-width: 95px;
+      padding: 9px 0;
+    }
+    .metrics {
+      gap: 0;
+      border-block: 1px solid #44443f;
+      margin: 12px 0;
+    }
+    .metrics div,
+    .metrics div:nth-child(n) {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      padding: 10px 8px;
+    }
+    .metrics div + div {
+      border-left: 1px solid #44443f;
+    }
+    .metrics small {
+      color: #c3c0b7;
+      font:
+        12px Consolas,
+        monospace;
+    }
+    .metrics b {
+      color: #f6f4e9;
+      font: 400 clamp(21px, 2vw, 32px) / 1.4 Arial;
+      letter-spacing: -1px;
+    }
+    #max,
+    #at {
+      color: #ff6132;
+    }
+    .warn {
+      background: #fff0dc;
+      color: #872811;
+      border-color: #ff5928;
+    }
+    article > section:first-child .warn {
+      background: #28170f;
+      color: #ffd2bb;
+    }
+    .syncSetup,
+    details.inline {
+      background: #f3f2e9;
+      border: 1px solid #d3d0c2;
+      border-radius: 3px;
+      padding: 10px;
+    }
+    .syncSetup > label {
+      color: #171610;
+    }
+    details.inline {
+      margin-top: 12px;
+    }
+    details.inline summary {
+      font-size: 13px;
+    }
+    #converted {
+      display: block;
+      font: 600 14px Consolas;
+      color: #a73310;
+    }
+    #rangeResult,
+    #estimate,
+    #peakResult {
+      margin: 8px 0;
+      font-family: Consolas, monospace;
+    }
+    #events {
+      white-space: pre-wrap;
+      overflow: auto;
+      max-height: 180px;
+      font: 12px Consolas;
+    }
+    footer {
+      background: #dfddd0;
+      border: 0;
+      color: #151512;
+      margin-top: 15px;
+      padding: 25px;
+    }
+    .credits,
+    .credits span {
+      color: #171610;
+    }
+    .credits em {
+      color: #ff4c1e;
+    }
+    #fault:not(:empty) {
+      background: #ffe3d5;
+      color: #762408;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 1100px) {
+      .devices section {
+        align-content: start;
+      }
+      #specLink .row {
+        flex-wrap: wrap;
+      }
+      .grid {
+        grid-template-columns: 285px minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 880px) {
+      .devices .external {
+        border-left: 0;
+        border-top: 1px solid #bfbdae;
+      }
+      .wordmark {
+        font-size: 29px;
+      }
+      .iris {
+        width: 40px;
+        height: 40px;
+      }
+      .grid {
+        display: flex;
+      }
+      article > section:first-child {
+        padding: 14px;
+      }
+      .devices section {
+        padding: 12px;
+      }
+      header {
+        gap: 10px;
+      }
+      .triplet label {
+        min-width: 145px;
+      }
+      .metrics div:nth-child(3) {
+        border-left: 0;
+      }
+    }
+
+    .runActions {
+      position: sticky;
+      bottom: 0;
+      background: #fffefa;
+      padding: 12px 0;
+      border-top: 1px solid #d3d1c8;
+      z-index: 2;
+    }
+    #setup > .row {
+      gap: 5px;
+    }
+    #setup > .row button {
+      font-size: 12px;
+      padding: 8px;
+    }
+    #setup input:disabled {
+      opacity: 0.65;
+    }
+    #calInfo {
+      margin-top: 8px;
+    }
+    #methodInfo {
+      margin-top: 7px;
+    }
+    #fitControls button {
+      margin: 6px 0;
+      font-size: 12px;
+    }
+    #kinPlan {
+      display: block;
+      padding: 10px;
+      margin: 8px 0;
+      background: #fff0dd;
+      border-left: 3px solid #f65121;
+      font-weight: 600;
+    }
+    #lampPanel button {
+      width: 100%;
+      margin: 6px 0 0;
+    }
+    #lampPanel p {
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    #lampResult {
+      border-left: 3px solid #f65121;
+      padding-left: 10px;
+    }
+    #recipe {
+      margin: 8px 0;
+    }
+    @media (min-width: 1101px) and (max-width: 1450px) {
+      .devices .deviceTitle {
+        width: 100%;
+      }
+      .devices section {
+        align-content: space-between;
+      }
+    }
+    @media (max-width: 880px) {
+      .runActions {
+        position: static;
+      }
+    }
+  </style>
+  <header>
+    <div class="iris" aria-hidden="true"></div>
+    <div class="wordmark">Smart Lab<i>.</i></div>
+    <span class="brand">Optical spectroscopy</span>
+    <span id="link" class="push">Checking session…</span
+    ><a href="?view=d2" target="_blank">D₂ comparison ↗</a
+    ><a href="?view=classic">Classic</a>
+  </header>
+  <main>
+    <div class="devices">
+      <section class="instrument">
+        <div class="deviceTitle">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 18V6h18v12zM6 12h3l2-4 3 8 2-4h2" />
+          </svg>
+          <div>
+            <b>Spectrometer</b><small id="specState">Checking port…</small>
+          </div>
+        </div>
+        <fieldset id="specLink">
+          <div class="row">
+            <input
+              type="number"
+              id="baud"
+              aria-label="Baud rate"
+              title="Baud rate"
+              value="9600"
+              min="300"
+              max="921600"
+            /><select id="port" aria-label="Spectrometer port"></select
+            ><button id="connect">Connect</button
+            ><button id="verify" disabled title="Read firmware version only">
+              Check link
+            </button>
+          </div>
+        </fieldset>
+      </section>
+      <section class="external">
+        <div class="deviceTitle">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 12C5 0-2 16 6 17c6 1 7-13 14-9 6 5-2 15-8 4ZM4 12h4m7 0h4m-2-2v4"
+            />
+          </svg>
+          <div>
+            <b>External Arduino</b
+            ><small id="boardState" aria-live="polite"
+              >Checking USB ports…</small
+            >
+          </div>
+        </div>
+        <fieldset id="aux">
+          <div class="row">
+            <select id="board" aria-label="Arduino port"></select>
+            <button
+              id="rescan"
+              title="Refresh available COM ports"
+              aria-label="Refresh USB ports"
+            >
+              ↻
+            </button>
+            <button id="attach" disabled>Connect Arduino</button
+            ><button id="close" hidden>Disconnect</button>
+          </div>
+        </fieldset>
+      </section>
+    </div>
+    <details id="accessory">
+      <summary>
+        Arduino controls <span id="telemetry">Disconnected</span>
+      </summary>
+      <p id="auxNote">
+        Uno / Nano · 115200 baud · SL2. Missing readings appear as —. BENCH is
+        simulated. Only commissioned channels can be armed.
+      </p>
+      <div id="readouts"></div>
+      <fieldset disabled id="outputs">
+        <div class="row">
+          <select id="key" aria-label="External channel">
+            <option value="light_pct">Light driver · % PWM</option>
+            <option value="temperature_C">Heater target · °C</option>
+            <option value="supply_on">Supply SSR · 0 off / 1 on</option>
+            <option value="voltage_V">Keithley voltage · V</option>
+            <option value="field_V_cm">Electric field · V/cm</option>
+            <option value="coil_A">Magnet current · A</option>
+            <option value="excitation_nm">Excitation · nm</option>
+          </select>
+          <input
+            id="value"
+            type="number"
+            step="any"
+            aria-label="Setpoint"
+            placeholder="Setpoint"
+          />
+          <button id="arm">Arm</button
+          ><button id="set" disabled>Apply setpoint</button>
+          <button id="home" disabled>Home excitation</button>
+          <button id="off">All outputs off</button>
+        </div>
+        <div id="approval" class="warn" hidden>
+          <span id="requestLabel"></span> <button id="approve">Confirm</button>
+          <button id="cancelRequest">Cancel</button>
+        </div>
+        <small id="limits"></small>
+      </fieldset>
+      <small
+        >Excitation requires homing after each arm. Wavelength is inferred from
+        motor steps. Field is calculated from voltage and electrode gap. SSR and
+        PWM indicators show commands only. Stopping acquisition does not switch
+        off accessories.</small
+      >
+      <button id="release">Release previous Arduino session</button>
+    </details>
+    <nav>
+      <b>Run library</b
+      ><select id="saved">
+        <option value="wide">Saved D₂ · wide sweep</option>
+        <option value="high">Saved D₂ · EHT 600</option></select
+      ><select id="history" hidden></select
+      ><button id="refresh">Refresh data</button><button id="csv">↓ CSV</button
+      ><button id="json">↓ Run JSON</button>
+    </nav>
+    <div class="grid">
+      <aside>
+        <section>
+          <div class="kicker">01 / METHOD</div>
+          <h2>Acquisition</h2>
+          <fieldset id="setup">
+            <label
+              >Experiment<select id="session">
+                <option value="">New experiment on start</option>
+              </select></label
+            >
+            <div class="row">
+              <button id="newExp">+ New experiment</button
+              ><button id="resume">Reconnect stream</button>
+            </div>
+            <label
+              >Sample or run name<input
+                id="title"
+                placeholder="e.g. Phosphor A"
+                maxlength="120"
+            /></label>
+            <label
+              >Technique<select id="tech">
+                <option value="Spectrum">Spectrum recording</option>
+                <option value="PL">Photoluminescence</option>
+                <option value="EL">Electroluminescence</option>
+                <option value="TL">Thermoluminescence</option>
+                <option value="CL">Cathodoluminescence</option>
+                <option value="D2">D₂ verification</option>
+              </select></label
+            >
+            <small id="methodInfo"
+              >For ratios, keep one experiment and record blank, reference, then
+              sample with the same optical setup.</small
+            ><label
+              >Run role<select id="role">
+                <option value="sample">Sample</option>
+                <option value="reference">Reference / background</option>
+                <option value="blank">Blank / dark</option>
+              </select></label
+            >
+            <div role="group" aria-label="Optical setup">
+              <label>Optical setup<select id="geometry">
+                <option value="transmission">Transmission</option>
+                <option value="reflection">Reflection</option>
+                <option value="emission">Emission</option>
+              </select></label>
+              <label>Signal<select id="setupSignal">
+                <option value="counts">Detector counts</option>
+                <option value="intensity">Intensity (a.u.)</option>
+              </select></label>
+            </div>
+            <label
+              >Conditions • recorded only<textarea
+                id="notes"
+                rows="2"
+                maxlength="2000"
+              ></textarea>
+            </label>
+            <label
+              >Measurement<select id="mode">
+                <option value="scan">Spectrum scan</option>
+                <option value="kinetic">Fixed wavelength kinetics</option>
+              </select></label
+            >
+            <div id="fitControls">
+              <label
+                >Wavelength calibration<select id="profile">
+                  <option value="reference">D₂ on BaSO₄ · provisional</option>
+                </select></label
+              >
+              <button id="recipe" hidden>Reuse displayed scan settings</button
+              ><label
+                ><input id="manual" type="checkbox" /> Manual calibration for
+                this run</label
+              >
+              <div hidden id="anchors">
+                <small
+                  >Enter two known lines before starting. Use once or save as
+                  the default for spectra and kinetics.</small
+                >
+                <div class="pair">
+                  <label>Step 1<input type="number" id="s1" step="any" /></label
+                  ><label
+                    >Line 1 · nm<input type="number" id="w1" step="any"
+                  /></label>
+                  <label>Step 2<input type="number" id="s2" step="any" /></label
+                  ><label
+                    >Line 2 · nm<input type="number" id="w2" step="any"
+                  /></label>
+                </div>
+              </div>
+              <label
+                >Axis offset · nm<input
+                  type="number"
+                  id="axisOffset"
+                  value="0"
+                  step="any"
+              /></label>
+              <button id="saveFit">Use this fit for future runs</button>
+              <button id="resetFit">Restore BaSO₄ default</button>
+              <button id="exportFit">Export calibration.json</button>
+              <small id="fitFile"></small>
+              <small id="defaultInfo">Calibration default · D₂ on BaSO₄</small>
+            </div>
+            <div id="spectrum">
+              <details class="inline" id="lampPanel">
+                <summary>Recalibrate with a lamp</summary>
+                <small
+                  >Use a completed lamp spectrum from Data source, or prepare a
+                  new reference scan below. Set the motor range and approved
+                  EHT, then confirm Start acquisition. Use a single sweep with
+                  two isolated peaks.</small
+                >
+                <button id="prepareLamp">Prepare calibration run</button>
+                <p id="lampSource"></p>
+                <small
+                  >Enter two known wavelengths in ascending order. Leave
+                  approximate steps empty to search near the D₂ on BaSO₄
+                  prediction, or read the peak locations on the motor-step plot
+                  and enter them here.</small
+                >
+                <div class="pair">
+                  <label
+                    >Known λ₁ · nm<input
+                      type="number"
+                      id="lineA"
+                      step="any"
+                      placeholder="482.180"
+                  /></label>
+                  <label
+                    >Near step 1<input
+                      type="number"
+                      id="nearA"
+                      placeholder="Auto"
+                  /></label>
+                  <label
+                    >Known λ₂ · nm<input
+                      type="number"
+                      id="lineB"
+                      step="any"
+                      placeholder="652.952"
+                  /></label>
+                  <label
+                    >Near step 2<input
+                      type="number"
+                      id="nearB"
+                      placeholder="Auto"
+                  /></label>
+                </div>
+                <label
+                  >Search radius · steps<input
+                    id="radius"
+                    type="number"
+                    min="10"
+                    max="500"
+                    value="45"
+                /></label>
+                <button id="useFile">Fill D₂ on BaSO₄ lines</button>
+                <button id="findLines">Find peaks &amp; calculate</button>
+                <p role="status" id="lampResult">
+                  Review both peaks before applying. A two-point fit needs an
+                  independent check.
+                </p>
+                <button hidden id="applyLamp">Save &amp; use lamp fit</button>
+                <small id="lampSaved"
+                  >Saved fits can be transferred. Each new scan stores its own
+                  coefficients. No controller write.</small
+                >
+              </details>
+              <label
+                >Range units<select id="units">
+                  <option value="nm">Wavelength · nm</option>
+                  <option value="steps">Motor steps</option>
+                </select></label
+              >
+              <div class="pair">
+                <label
+                  ><span id="loLabel">Start · nm</span
+                  ><input type="number" id="lo" step="any" value="240" /></label
+                ><label
+                  ><span id="hiLabel">End · nm (excl.)</span
+                  ><input type="number" id="hi" step="any" value="800"
+                /></label>
+              </div>
+              <div class="pair">
+                <label
+                  >Spacing · nm<input
+                    id="spacing"
+                    type="number"
+                    step="any"
+                    placeholder="Native"
+                /></label>
+              </div>
+              <small id="rangeResult"></small>
+              <details class="inline">
+                <summary>A₀ · Å · Step calculator</summary>
+                <small id="calInfo"></small
+                ><label
+                  >Check wavelength · nm<input
+                    id="convert"
+                    type="number"
+                    value="500"
+                    step="any" /></label
+                ><output id="converted"></output
+                ><small
+                  >Information only. This calculator never moves the motor or
+                  changes the scan range.</small
+                >
+              </details>
+              <label
+                >Estimated seconds / step<input
+                  type="number"
+                  id="eta"
+                  step=".001"
+                  min=".001"
+                  value=".093"
+              /></label>
+              <label
+                >Scan mode<select id="speed">
+                  <option value="fast">Fast · one native sweep</option>
+                  <option value="slow">Slow · two sweeps averaged</option>
+                </select></label
+              >
+              <small id="estimate"></small>
+            </div>
+            <div id="kinetic" hidden>
+              <label
+                >Target wavelength · nm<input
+                  type="number"
+                  id="nm"
+                  value="500"
+                  step="0.1"
+              /></label>
+              <output id="kinPlan"></output>
+              <small
+                >A new lock seeks zero first, then moves to the target step.
+                Lock separately for a preview. READY confirms the command only.
+                Actual wavelength is unverified.</small
+              >
+              <div class="pair">
+                <label
+                  >Duration (s)<input
+                    type="number"
+                    id="duration"
+                    value="60" /></label
+                ><label
+                  >Interval (s)<input
+                    type="number"
+                    id="interval"
+                    value="1"
+                    step=".1"
+                /></label>
+              </div>
+              <label
+                >Detector channel<select id="channel">
+                  <option>sample_d2</option>
+                  <option>sample_hcl</option>
+                  <option>sample_dark</option>
+                  <option>reference_d2</option>
+                  <option>reference_hcl</option>
+                  <option>reference_dark</option>
+                </select></label
+              >
+              <small
+                >Actual cadence depends on RDABS response time. Verify channel
+                for your setup.</small
+              >
+            </div>
+            <label
+              >EHT (V) · approved settings only<input
+                type="number"
+                id="eht"
+                min="0"
+                max="600"
+                value="300"
+            /></label>
+            <div id="positionTools" hidden>
+              <button id="lock">Lock wavelength</button
+              ><button id="preview">Preview</button
+              ><small id="lockState">Controller acknowledgement only</small>
+            </div>
+            <div class="syncSetup">
+              <label
+                ><input id="log" type="checkbox" /> Synchronize Arduino
+                readings</label
+              >
+              <div id="syncOptions" hidden>
+                <label
+                  >Match by sensor<select id="syncChannel">
+                    <option value="temperature_C">
+                      Feedback temperature · °C
+                    </option>
+                    <option value="rtd_C">RTD · °C</option>
+                    <option value="thermocouple_C">Thermocouple · °C</option>
+                    <option value="voltage_V">Voltage · V</option>
+                    <option value="current_A">Current · A</option>
+                    <option value="field_V_cm">Estimated field · V/cm</option>
+                    <option value="Bz_mT">Magnetic field · mT</option>
+                  </select></label
+                >
+                <div class="pair">
+                  <label
+                    >Match<select id="matching">
+                      <option value="nearest">Nearest</option>
+                      <option value="previous">Previous</option>
+                    </select></label
+                  >
+                  <label
+                    >Max gap · ms<input
+                      id="maxGap"
+                      type="number"
+                      min="10"
+                      max="2000"
+                      value="750"
+                  /></label>
+                </div>
+                <small
+                  >Live matches use prior samples. Nearest is finalized after
+                  acquisition. Other channels share the matched frame.</small
+                >
+                <label
+                  ><input type="checkbox" id="waitFor" /> Wait for stable
+                  readings</label
+                >
+                <div id="gate" hidden>
+                  <div class="pair">
+                    <label
+                      >Target<input
+                        type="number"
+                        id="goal"
+                        step="any"
+                        placeholder="Required" /></label
+                    ><label
+                      >Tolerance ±<input
+                        type="number"
+                        id="band"
+                        step="any"
+                        value="0.5"
+                    /></label>
+                  </div>
+                  <div class="pair">
+                    <label
+                      >Hold · s<input
+                        type="number"
+                        id="hold"
+                        value="3" /></label
+                    ><label
+                      >Timeout · s<input type="number" id="giveUp" value="120"
+                    /></label>
+                  </div>
+                  <small
+                    >Checks readings before acquisition. Setpoints remain
+                    manual. A sweep may need additional positioning time.</small
+                  >
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <div class="row runActions">
+            <button class="primary" id="start" disabled>
+              Start acquisition</button
+            ><button id="stop" disabled class="danger">Stop</button>
+          </div>
+          <small
+            >Stop waits for the current command or sweep to finish. It skips
+            remaining passes.</small
+          >
+        </section>
+      </aside>
+      <article>
+        <section>
+          <div class="row">
+            <span class="eyebrow">02 / Signal monitor</span
+            ><button id="expand" class="push">Focus plot</button>
+          </div>
+          <div class="row">
+            <h2 id="name">Spectrum</h2>
+            <span id="live"></span
+            ><select class="push" id="scale" aria-label="Wavelength scale">
+              <option value="recorded">Run scale · nm</option>
+              <option value="reference">D₂ on BaSO₄ · nm</option>
+              <option value="steps">Motor steps</option>
+            </select>
+          </div>
+          <div id="status" role="status"></div>
+          <div class="plotbar">
+            <label
+              >Plot<select id="basis">
+                <option value="counts">Detector counts</option>
+                <option value="intensity">Intensity · a.u.</option>
+                <option value="absorbance">Absorbance · AU</option>
+                <option value="transmittance">Transmittance · %</option>
+                <option value="reflectance">Reflectance · %</option>
+              </select></label
+            >
+            <label
+              >Baseline<select id="baseline">
+                <option value="none">None</option>
+                <option value="blank_subtract">Subtract blank</option>
+                <option value="min_subtract">Subtract minimum</option>
+              </select></label
+            >
+            <label id="detectorBox"
+              >Detector<select id="detector">
+                <option value="recorded">As recorded</option>
+              </select></label
+            >
+            <label><input id="overlay" type="checkbox" /> Overlays</label>
+          </div>
+          <div id="fault" role="alert"></div>
+          <progress hidden id="progress"></progress>
+          <div class="metrics">
+            <div><small>Points shown</small><b id="count">—</b></div>
+            <div>
+              <small id="signalLabel">Highest signal</small><b id="max">—</b>
+            </div>
+            <div>
+              <small id="atLabel">At estimated nm</small><b id="at">—</b>
+            </div>
+            <div><small>Clipped positions</small><b id="clip">—</b></div>
+          </div>
+          <canvas
+            id="graph"
+            aria-label="Detector counts by wavelength or elapsed time"
+          ></canvas>
+          <div id="cursor"></div>
+          <div id="timeline" hidden>
+            <div class="row">
+              <b id="trackTitle"></b><span id="coverage" class="push"></span>
+            </div>
+            <canvas
+              id="auxTrace"
+              aria-label="Arduino sensor readings against elapsed time"
+            ></canvas>
+            <small id="quality"></small>
+          </div>
+          <div id="warning" class="warn"></div>
+          <small id="meta"></small>
+        </section>
+        <section class="work">
+          <div class="kicker">03 / ANALYSIS</div>
+          <h2>Run comparison</h2>
+          <small
+            >Choose runs from one experiment. A reference must use the same
+            optics as the sample. For blank subtraction, use a dark reading in
+            both numerator and denominator.</small
+          >
+          <div class="triplet">
+            <label>Sample<select id="sampleRun"></select></label
+            ><label
+              >Reference / background<select id="referenceRun"></select></label
+            ><label>Blank / dark<select id="blankRun"></select></label>
+          </div>
+          <div class="triplet">
+            <label
+              >Reference geometry<select id="refType">
+                <option value="transmission">Transmission</option>
+                <option value="reflection">Reflection</option>
+              </select></label
+            ><label
+              >Standard reflectance · %<input
+                id="std"
+                type="number"
+                value="100"
+                step="any"
+                min=".001"
+                max="100" /></label
+            ><label
+              >Display<select id="density">
+                <option value="grid">Requested grid</option>
+                <option value="all">Every native step</option>
+              </select></label
+            >
+          </div>
+          <small id="mathNote"></small>
+          <div class="pair">
+            <label
+              >Peak from · nm or s<input
+                id="peakLo"
+                type="number"
+                step="any"
+                placeholder="Full range" /></label
+            ><label
+              >Peak to · nm or s<input
+                id="peakHi"
+                type="number"
+                step="any"
+                placeholder="Full range"
+            /></label>
+          </div>
+          <p id="peakResult"></p>
+          <label
+            >Analysis notes<textarea
+              id="analysisNotes"
+              rows="2"
+              placeholder="Optical geometry, standard, peak assignments…"
+            ></textarea>
+          </label>
+          <div class="row">
+            <button id="saveAnalysis">Save analysis</button
+            ><button id="plotCSV">↓ Plot CSV</button
+            ><button id="bufferCSV">↓ Buffered CSV</button
+            ><button id="clear">Clear buffers</button
+            ><button id="restore">Restore last run</button
+            ><button id="classicData">↓ Classic buffers</button>
+          </div>
+        </section>
+        <details>
+          <summary>Session log</summary>
+          <pre id="events"></pre>
+        </details>
+        <details>
+          <summary>Wavelength calibration · provisional</summary>
+          <p id="formula"></p>
+          <p id="axisSource"></p>
+          <small
+            >Calibration converts motor positions into wavelengths. Shading
+            marks estimates beyond the two fitted peaks. A previous scan shifted
+            by about 1,568 steps. Check repeatability and a third known line
+            before reporting absolute wavelengths. No controller memory is
+            changed.</small
+          >
+        </details>
+      </article>
+    </div>
+    <footer>
+      <div><b>Smart Lab</b> &nbsp; / &nbsp; Spectroscopy</div>
+      <div class="credits">
+        <span>Credits</span> Mohd Vasim <em>•</em> Raj jha
+      </div>
+    </footer>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      val = (id) => $(id).value,
+      num = (id) => $(id).valueAsNumber,
+      put = (id, s) => ($(id).textContent = s);
+    let info,
+      offline = true,
+      run = { points: [] },
+      active = null,
+      points = [],
+      source,
+      doc,
+      client = crypto.randomUUID(),
+      timer,
+      busy = false;
+    async function api(path, data, method = "POST") {
+      const res = await fetch(
+        "/api/" + path,
+        data === undefined
+          ? {}
+          : {
+              method,
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            },
+      );
+      const result = await res.json();
+      log(method + " " + path.split("?")[0] + " · " + res.status);
+      if (!res.ok)
+        throw Error(
+          typeof result.detail === "string"
+            ? result.detail
+            : JSON.stringify(result.detail),
+        );
+      return result;
+    }
+    window.onunhandledrejection = (e) => {
+      put("fault", e.reason.message);
+      log(e.reason.message);
+      e.preventDefault();
+    };
+
+    const roles = ["sample", "reference", "blank"];
+    let buffers = {},
+      project = null,
+      lockSteps = null,
+      projectId = "",
+      displayRows = [],
+      overlays = [],
+      notice = "",
+      pendingUnit = "nm";
+    const titles = {
+      counts: "Detector counts",
+      intensity: "Intensity (a.u.)",
+      transmittance: "Transmittance (%)",
+      reflectance: "Reflectance (%)",
+      absorbance: "Absorbance (AU)",
+    };
+    const fmt = (n) => (Number.isFinite(n) ? String(+n.toPrecision(7)) : "—");
+    function log(t) {
+      put(
+        "events",
+        (
+          new Date().toLocaleTimeString() +
+          "  " +
+          t +
+          "\n" +
+          $("events").textContent
+        ).slice(0, 6000),
+      );
+    }
+    const portable = false;
+    const lampKey = "smartlab.lamp.v1";
+    let candidate = null,
+      lamp = null;
+    function clearCandidate() {
+      candidate = null;
+      $("applyLamp").hidden = true;
+      put(
+        "lampResult",
+        "Check both lines before applying. Verify accuracy using a third line.",
+      );
+    }
+    function installLamp(data) {
+      const [x, u, y, v] = data.anchors;
+      if (
+        data.anchors.length !== 4 ||
+        !data.anchors.every(Number.isFinite) ||
+        !(2000 <= x && x < y && y < 10000 && 0 < u && u < v)
+      )
+        throw Error("Invalid saved fit.");
+      lamp = data;
+      if (!$("profile").querySelector('[value="lamp"]')) {
+        $("profile").add(new Option("Saved lamp · two points", "lamp"));
+        $("scale").add(new Option("Saved lamp · nm", "lamp"));
+      }
+      put(
+        "lampSaved",
+        "Saved fit · " +
+          data.source +
+          " · " +
+          u +
+          " / " +
+          v +
+          " nm · " +
+          data.date +
+          ". Select Saved lamp to reuse. No controller write.",
+      );
+    }
+    try {
+      const stored = !portable && localStorage.getItem(lampKey);
+      if (stored) installLamp(JSON.parse(stored));
+    } catch {
+      put("lampSaved", "Saved fit unavailable. Refit to save again.");
+    }
+    function lampScale() {
+      const [x, u, y, v] = lamp.anchors,
+        a = (v - u) / (y - x);
+      return [a, u - a * x];
+    }
+    function plotScale(key) {
+      return key === "lamp" ? lampScale() : info.scales[key];
+    }
+    $("lampPanel").addEventListener("input", clearCandidate);
+    $("useFile").onclick = () => {
+      $("lineA").value = 482.18;
+      $("lineB").value = 652.952;
+      $("nearA").value = $("nearB").value = "";
+      clearCandidate();
+    };
+    $("prepareLamp").onclick = () => {
+      if (
+        active ||
+        !info ||
+        !confirm(
+          "Prepare a new lamp reference experiment using motor steps? This replaces the current setup without starting the motor. Review the range and EHT before starting.",
+        )
+      )
+        return;
+      $("session").value = "";
+      $("title").value = "Lamp calibration " + new Date().toLocaleString();
+      $("tech").value = "Spectrum";
+      technique();
+      $("geometry").value = "emission";
+      $("role").value = "reference";
+      $("speed").value = "fast";
+      $("manual").checked = false;
+      $("axisOffset").value = 0;
+      $("profile").value = "reference";
+      $("units").value = pendingUnit = "steps";
+      $("units").onchange();
+      $("lo").value = 2000;
+      $("hi").value = 10000;
+      $("spacing").value = "";
+      $("log").checked = false;
+      $("notes").value =
+        "Two-point wavelength calibration · " +
+        [val("lineA"), val("lineB")].filter(Boolean).join(" / ") +
+        " nm";
+      clearCandidate();
+      settings();
+      put(
+        "lampResult",
+        "Prepared only. Review steps, lamp details and EHT, then Start acquisition. Find peaks after completion.",
+      );
+    };
+    function findLine(raw, center, radius) {
+      const rows = [];
+      for (let step = center - radius; step <= center + radius; step++) {
+        const p = raw.get(step);
+        if (!p || !Number.isFinite(p.y))
+          throw Error(
+            "Missing steps near " + center + ". Check range and search radius.",
+          );
+        if (p.clipped || p.y >= 4094)
+          throw Error(
+            "Clipped signal near " + center + ". Use unsaturated data.",
+          );
+        rows.push(p.y);
+      }
+      const smooth = rows.map((y, i) => (rows[i - 1] + y + rows[i + 1]) / 3);
+      let top = 1;
+      for (let i = 2; i < rows.length - 1; i++)
+        if (smooth[i] > smooth[top]) top = i;
+      const half = Math.min(16, Math.floor(radius / 3) + 1);
+      if (top <= half || top >= rows.length - 1 - half)
+        throw Error(
+          "Peak near window edge. Recenter near step " + center + ".",
+        );
+      const median = (arr) => {
+        arr.sort((a, b) => a - b);
+        return (
+          (arr[Math.floor((arr.length - 1) / 2)] +
+            arr[Math.floor(arr.length / 2)]) /
+          2
+        );
+      };
+      const edge = Math.floor(radius * 0.45) + 1;
+      const sides = [...rows.slice(0, edge), ...rows.slice(-edge)];
+      const base = median(sides),
+        noise = median(sides.map((y) => Math.abs(y - base)));
+      const height = smooth[top] - base;
+      if (height <= Math.max(2, 4 * noise))
+        throw Error("No clear peak near " + center + ". Check the raw trace.");
+      if (
+        smooth.some(
+          (y, i) => Math.abs(i - top) > half && y - base > height * 0.8,
+        )
+      )
+        throw Error(
+          "Multiple or broad peaks near " + center + ". Isolate a single line.",
+        );
+      // Keep the supplied file's original integration window when the detected peak is centered.
+      if (Math.abs(top - radius) <= 2) top = radius;
+      let sum = 0,
+        moment = 0;
+      for (let i = top - half; i <= top + half; i++) {
+        const w = Math.max(0, rows[i] - base);
+        sum += w;
+        moment += w * (center - radius + i);
+      }
+      return moment / sum;
+    }
+    $("findLines").onclick = () => {
+      clearCandidate();
+      try {
+        if (
+          active ||
+          run.mode !== "scan" ||
+          (!run.source && run.status !== "completed") ||
+          run.params?.scan_speed === "slow"
+        )
+          throw Error("Select a completed single-sweep lamp spectrum.");
+        const u = num("lineA"),
+          v = num("lineB"),
+          radius = num("radius");
+        if (
+          !(
+            u > 0 &&
+            v > u &&
+            Number.isInteger(radius) &&
+            radius >= 10 &&
+            radius <= 500
+          )
+        )
+          throw Error(
+            "Enter increasing positive wavelengths and a radius of 10–500 steps.",
+          );
+        const [a, b] = info.scales.reference;
+        const near = (id, nm) => {
+          if (val(id) !== "") return num(id);
+          if (nm === 482.18) return 5192;
+          if (nm === 652.952) return 6858;
+          return Math.round((nm - b) / a);
+        };
+        const i = near("nearA", u),
+          j = near("nearB", v);
+        if (!Number.isInteger(i) || !Number.isInteger(j) || j - i <= 2 * radius)
+          throw Error(
+            "Use separate, increasing search windows with integer centers.",
+          );
+        const raw = new Map(run.points.map((p) => [p.step, p]));
+        const x = findLine(raw, i, radius),
+          y = findLine(raw, j, radius);
+        const slope = (v - u) / (y - x),
+          intercept = u - slope * x;
+        if (!Number.isFinite(slope + intercept) || !(slope > 0))
+          throw Error("Invalid fit.");
+        candidate = {
+          anchors: [x, u, y, v],
+          source: run.run_id || run.source,
+          date: new Date().toLocaleString(),
+        };
+        put(
+          "lampResult",
+          x.toFixed(3) +
+            " → " +
+            u +
+            " nm · " +
+            y.toFixed(3) +
+            " → " +
+            v +
+            " nm. λ = " +
+            slope.toFixed(8) +
+            " × step " +
+            (intercept < 0 ? "− " : "+ ") +
+            Math.abs(intercept).toFixed(5) +
+            " nm. Check peak identities and verify a third line.",
+        );
+        $("applyLamp").hidden = false;
+      } catch (e) {
+        put("lampResult", e.message);
+      }
+    };
+    $("applyLamp").onclick = async () => {
+      if (
+        !candidate ||
+        active ||
+        candidate.source !== (run.run_id || run.source) ||
+        !confirm(
+          "Replace the saved lamp fit, reset scan offset to zero and use the new fit for the plot and future scans in this tab? Check the motor bounds before starting.",
+        )
+      )
+        return;
+      try {
+        if (portable) await writeFit({preferred,lamp:candidate});
+        else localStorage.setItem(lampKey, JSON.stringify(candidate));
+      } catch {
+        put("lampResult", "Could not save the fit. Fit unchanged.");
+        return;
+      }
+      installLamp(candidate);
+      $("manual").checked = false;
+      $("profile").value = $("scale").value = "lamp";
+      $("axisOffset").value = 0;
+      $("applyLamp").hidden = true;
+      if (
+        run.role === "reference" &&
+        run.params?.run_name?.startsWith("Lamp calibration ")
+      ) {
+        $("session").value = "";
+        $("title").value = $("notes").value = "";
+        $("role").value = "sample";
+        technique();
+        $("units").value = pendingUnit = "nm";
+        $("units").onchange();
+        $("lo").value = lamp.anchors[1];
+        $("hi").value = lamp.anchors[3];
+        put(
+          "lampResult",
+          "Fit applied. New sample setup spans the fitted lines (upper limit exclusive). Check the geometry, range and EHT.",
+        );
+      }
+      settings();
+      draw();
+    };
+
+    const defaultKey = "smartlab.defaultFit.v1";
+    let preferred = null;
+    function usePreferred(data) {
+      const { anchors, offset } = data;
+      if (
+        !Array.isArray(anchors) ||
+        anchors.length !== 4 ||
+        !anchors.every(Number.isFinite) ||
+        !Number.isFinite(offset) ||
+        Math.abs(offset) > 1000
+      )
+        throw Error("Invalid saved calibration");
+      const [x, u, y, v] = anchors;
+      if (!(x >= 2000 && x < y && y <= 10000 && u > 0 && u < v))
+        throw Error("Invalid saved lines");
+      preferred = data;
+      if (!$("profile").querySelector('[value="preferred"]'))
+        $("profile").add(new Option("My default · two points", "preferred"));
+      $("profile").value = "preferred";
+      $("axisOffset").value = offset;
+      $("manual").checked = false;
+      put(
+        "defaultInfo",
+        "Calibration default · " +
+          x.toFixed(2) +
+          " → " +
+          u +
+          " nm, " +
+          y.toFixed(2) +
+          " → " +
+          v +
+          " nm · offset " +
+          offset +
+          " nm. Check alignment before use.",
+      );
+    }
+    try {
+      const savedFit = !portable && localStorage.getItem(defaultKey);
+      if (savedFit) usePreferred(JSON.parse(savedFit));
+    } catch {
+      put("defaultInfo", "Cannot load saved fit. Using D₂ on BaSO₄.");
+    }
+    async function writeFit(data) {
+      await api("portable/calibration", data);
+      put("fitFile", "Saved calibration.json beside SmartLab.exe");
+    }
+    $("exportFit").onclick = () => {
+      if (!preferred && !lamp) {
+        put("fitFile", "No custom fit saved. Use this fit for future runs first. The BaSO₄ reference is bundled.");
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([JSON.stringify({preferred,lamp},null,2)], {type:"application/json"}));
+      link.download = "calibration.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      put("fitFile", "Keep calibration.json beside SmartLab.exe. Verify the fit on the same instrument.");
+    };
+    $("saveFit").onclick = async () => {
+      const { anchors, offset, a, b } = calibration();
+      if (!anchors)
+        throw Error("Choose manual calibration or a saved lamp fit first.");
+      if (
+        !confirm(
+          "Use λ = " +
+            a.toFixed(8) +
+            " × step + (" +
+            b.toFixed(5) +
+            ") nm for future spectra and kinetics on this installation? This replaces the previous default, including its offset.",
+        )
+      )
+        return;
+      const data = { anchors, offset };
+      if (portable) await writeFit({preferred:data,lamp});
+      else localStorage.setItem(defaultKey, JSON.stringify(data));
+      usePreferred(data);
+      invalidateLock();
+      settings();
+    };
+    $("resetFit").onclick = async () => {
+      if (
+        !confirm(
+          "Restore D₂ on BaSO₄ and zero axis offset as the default? Saved runs and the lamp fit are unchanged.",
+        )
+      )
+        return;
+      if (portable) await writeFit({preferred:null,lamp});
+      else localStorage.removeItem(defaultKey);
+      preferred = null;
+      $("profile").value = "reference";
+      $("profile").querySelector('[value="preferred"]')?.remove();
+      $("manual").checked = false;
+      $("axisOffset").value = 0;
+      put("defaultInfo", "Calibration default · D₂ on BaSO₄");
+      invalidateLock();
+      settings();
+    };
+    function invalidateLock() {
+      lockSteps = null;
+      put("lockState", "Position not confirmed");
+    }
+    $("fitControls").oninput = (e) => {
+      if (e.target.id === "profile")
+        $("axisOffset").value =
+          val("profile") === "preferred" ? preferred.offset : 0;
+      invalidateLock();
+      settings();
+    };
+    function kineticPlan() {
+      const { a, b, offset, profile, anchors } = calibration(),
+        target = num("nm");
+      const position = (target - b) / a,
+        steps = Math.round(position);
+      if (
+        !Number.isFinite(position) ||
+        target < 200 ||
+        target > 1000 ||
+        position < 2000 ||
+        position > 10000
+      )
+        throw Error(
+          "Check target (200–1000 nm) and calibrated travel (2000–10000 steps).",
+        );
+      const command = steps / 10;
+      const [lo, hi] = anchors
+        ? [anchors[0], anchors[2]]
+        : [5192.519, 6858.305];
+      const label =
+        target +
+        " nm → step " +
+        steps +
+        " · estimated " +
+        (a * steps + b).toFixed(3) +
+        " nm" +
+        (steps < lo || steps > hi ? " · extrapolated" : "");
+      // The existing kinetic endpoint adds zero_offset_nm once and converts controller nm to tenths.
+      return {
+        steps,
+        label,
+        request: { target_lambda: target, zero_offset_nm: command - target },
+        profile,
+        anchors,
+        axis_offset_nm: offset,
+      };
+    }
+    function calibration() {
+      let anchors = null,
+        [a, b] = plotScale(
+          val("profile") === "preferred" ? "reference" : val("profile"),
+        ),
+        profile = val("profile");
+      if (
+        $("manual").checked ||
+        profile === "lamp" ||
+        profile === "preferred"
+      ) {
+        anchors = $("manual").checked
+          ? ["s1", "w1", "s2", "w2"].map(num)
+          : profile === "preferred"
+            ? preferred.anchors
+            : lamp.anchors;
+        const [p, q, r, s] = anchors;
+        if (!(2000 <= p && p < r && r <= 10000 && q > 0 && s > q))
+          throw Error(
+            "Use increasing steps (2000–10000) and positive wavelengths.",
+          );
+        a = (s - q) / (r - p);
+        b = q - a * p;
+        profile = "manual";
+      }
+      const offset = num("axisOffset");
+      b += offset;
+      if (!(a > 0) || !Number.isFinite(a + b) || Math.abs(offset) > 1000)
+        throw Error("Check calibration and offset.");
+      return { a, b, offset, anchors, profile };
+    }
+    function plan() {
+      const { a, b, offset, anchors, profile } = calibration(),
+        nm = val("units") === "nm",
+        from = (v) => (nm ? Math.round((v - b) / a) : v),
+        lo = from(num("lo")),
+        hi = from(num("hi")),
+        output = val("spacing") === "" ? 0 : num("spacing"),
+        stride = Math.max(1, Math.round(output / a));
+      put(
+        "calInfo",
+        "λ = A₀ + A₁ × step · A₀ = " +
+          fmt(b) +
+          " nm · A₁ = " +
+          fmt(a) +
+          " nm/step. Zero nm at step " +
+          fmt(-b / a) +
+          ". 1 nm = 10 Å.",
+      );
+      const check = (num("convert") - b) / a;
+      put(
+        "converted",
+        Number.isFinite(check)
+          ? fmt(num("convert") * 10) +
+              " Å · " +
+              fmt(check) +
+              " → step " +
+              Math.round(check) +
+              (check < 2000 || check >= 10000 ? " · out of range" : "")
+          : "—",
+      );
+      if (
+        !Number.isInteger(lo) ||
+        !Number.isInteger(hi) ||
+        lo < 2000 ||
+        hi > 10000 ||
+        hi <= lo
+      )
+        throw Error(
+          "Use ascending bounds within steps 2000–10000 (" +
+            fmt(a * 2000 + b) +
+            " to " +
+            fmt(a * 10000 + b) +
+            " nm).",
+        );
+      if (
+        (val("spacing") !== "" && !(output > 0)) ||
+        output > 1000 ||
+        !(num("eta") > 0)
+      )
+        throw Error("Check spacing and time estimate.");
+      const limits = anchors ? [anchors[0], anchors[2]] : [5192.519, 6858.305];
+      put(
+        "rangeResult",
+        "Steps " +
+          lo +
+          "–" +
+          (hi - 1) +
+          " · " +
+          fmt(a * lo + b) +
+          " to " +
+          fmt(a * (hi - 1) + b) +
+          " nm. Output every " +
+          stride +
+          " step(s) ≈ " +
+          fmt(stride * a) +
+          " nm. All raw points retained." +
+          (profile !== "nominal" && (lo < limits[0] || hi - 1 > limits[1])
+            ? " Includes extrapolation."
+            : ""),
+      );
+      put(
+        "estimate",
+        "≈ " +
+          Math.ceil(
+            ((120 + num("eta") * (hi - lo)) *
+              (val("speed") === "slow" ? 2 : 1)) /
+              60,
+          ) +
+          " min · " +
+          Math.ceil((hi - lo) / stride) +
+          " displayed positions",
+      );
+      return {
+        range_unit: val("units"),
+        profile,
+        anchors,
+        axis_offset_nm: offset,
+        step_from: lo,
+        step_to: hi,
+        start_lambda: nm ? num("lo") : lo / 10,
+        end_lambda: nm ? num("hi") : hi / 10,
+        output_nm: output,
+        step_lambda: stride * a,
+        eta_s_per_tick: num("eta"),
+      };
+    }
+    $("recipe").onclick = () => {
+      const p = run.params;
+      if (
+        !p ||
+        !confirm(
+          "Copy this run’s optical setup, range, spacing and calibration to the next scan? Verify the EHT separately.",
+        )
+      )
+        return;
+      $("tech").value = p.technique;
+      $("geometry").value = p.geometry;
+      $("units").value = p.range_unit;
+      pendingUnit = p.range_unit;
+      $("units").onchange();
+      $("lo").value = p.range_unit === "nm" ? p.start_lambda : p.step_from;
+      $("hi").value = p.range_unit === "nm" ? p.end_lambda : p.step_to;
+      $("manual").checked = p.profile === "manual";
+      if (p.anchors)
+        ["s1", "w1", "s2", "w2"].forEach((k, i) => ($(k).value = p.anchors[i]));
+      $("profile").value =
+        p.profile === "manual" &&
+        lamp &&
+        JSON.stringify(p.anchors) === JSON.stringify(lamp.anchors)
+          ? "lamp"
+          : "reference";
+      if (val("profile") === "lamp") $("manual").checked = false;
+      if (["d2", "nominal"].includes(p.profile)) {
+        $("axisOffset").value = 0;
+        log("Prior scale replaced with D₂ on BaSO₄. Check scan bounds.");
+      }
+      if (!["d2", "nominal"].includes(p.profile))
+        $("axisOffset").value = p.axis_offset_nm || 0;
+      $("speed").value = p.scan_speed;
+      $("spacing").value = p.output_nm || "";
+      settings();
+      log("Reused optical settings from " + run.run_id);
+    };
+    function settings() {
+      const kin = val("mode") === "kinetic";
+      $("spectrum").hidden = kin;
+      $("recipe").style.display = kin ? "none" : "";
+      $("kinetic").hidden = $("positionTools").hidden = !kin;
+      $("profile").disabled = $("manual").checked;
+      $("anchors").hidden = !$("manual").checked;
+      $("saveFit").disabled =
+        !$("manual").checked && val("profile") === "reference";
+      $("resetFit").hidden = !preferred;
+      if (!info) return;
+      if (kin) {
+        try {
+          put("kinPlan", kineticPlan().label);
+        } catch (e) {
+          put("kinPlan", e.message);
+        }
+        return;
+      }
+      put("calInfo", "");
+      put("converted", "");
+      put("estimate", "");
+      try {
+        plan();
+      } catch (e) {
+        put("rangeResult", e.message);
+      }
+    }
+    $("units").onchange = () => {
+      try {
+        const { a, b } = calibration();
+        if (pendingUnit !== val("units"))
+          for (const id of ["lo", "hi"])
+            $(id).value =
+              val("units") === "steps"
+                ? Math.round((num(id) - b) / a)
+                : +(num(id) * a + b).toFixed(6);
+      } catch {
+        $("lo").value = $("hi").value = "";
+      }
+      pendingUnit = val("units");
+      put("loLabel", "Start · " + pendingUnit);
+      put("hiLabel", "End · " + pendingUnit + " (excl.)");
+      settings();
+    };
+    $("spectrum").addEventListener("input", settings);
+    $("nm").addEventListener("input", () => {
+      invalidateLock();
+      settings();
+    });
+    $("mode").addEventListener("input", invalidateLock);
+    $("lock").onclick = async () => {
+      if (!info.serial?.connected || offline)
+        throw Error("Connect the spectrometer first.");
+      if(info.home_command!=="SEEK0" || info.positioning_command!=="GOTOST")throw Error("Restart the updated server before positioning.");
+      const plan = kineticPlan();
+      if (
+        !confirm(
+          "Seek zero, then move the monochromator? " +
+            plan.label +
+            " · Verify the calibration and instrument state.",
+        )
+      )
+        return;
+      $("setup").disabled = $("start").disabled = true;
+      lockSteps = null;
+      put("lockState", "Seeking zero, then moving to step " + plan.steps + "…");
+      try {
+        const result = await api("experiments/serial/lock-wavelength", {
+          ...plan.request,
+          timeout_s: 180,
+        });
+        if (result.steps !== plan.steps || result.command !== "<GOTOST,"+plan.steps+">")
+          throw Error("Unexpected controller target. Check calibration.");
+        lockSteps = result.steps;
+        put(
+          "lockState",
+          "SPECZERO confirmed in " + result.home.elapsed_s + " s · target READY after " + result.elapsed_s + " s · " + plan.label +
+          (result.echoed_steps?.length ? " · step echoed" : " · no step echo") +
+          " · mechanical position unverified.",
+        );
+      } catch (e) {
+        put("lockState", e.message);
+        throw e;
+      } finally {
+        $("setup").disabled = false;
+        $("start").disabled = false;
+      }
+    };
+    $("preview").onclick = async () => {
+      if (!lockSteps || offline) throw Error("Lock a wavelength first.");
+      const plan = kineticPlan();
+      if (plan.steps !== lockSteps) throw Error("Target changed. Lock again.");
+      const r = await api("experiments/serial/preview-reading", plan.request);
+      put(
+        "lockState",
+        "Preview · " +
+          (r.energy?.[val("channel")] ?? r.reading) +
+          " " +
+          val("channel") +
+          " counts · not recorded",
+      );
+    };
+    $("resume").onclick = async () => {
+      if (active) {
+        source?.close();
+        watch(active);
+      } else {
+        await refresh();
+        if (!active) log("No active stream");
+      }
+    };
+    $("newExp").onclick = async () => {
+      const title = prompt(
+        "Experiment title",
+        val("title").trim() || "Spectrum " + new Date().toLocaleString(),
+      );
+      if (!title?.trim()) return;
+      const d = await api("experiments", { title: title.trim() });
+      await refresh();
+      $("session").value = d.exp_id;
+      log("Created " + title);
+    };
+    function selectBuffers(d, keep = false) {
+      const a = d?.analysis || {},
+        sel = a.selected_runs || {};
+      project = d;
+      projectId = d?.exp_id || "";
+      buffers = {};
+      for (const role of roles) {
+        const menu = $(role + "Run"),
+          all = (d?.runs || []).filter(
+            (r) =>
+              r.status === "completed" &&
+              r.points.length &&
+              (r.role === role ||
+                (role === "reference" && r.role === "background")),
+          );
+        menu.replaceChildren(
+          new Option("None", ""),
+          ...all.map(
+            (r) =>
+              new Option(
+                (r.params?.run_name || r.mode) + " · " + r.run_id.slice(-6),
+                r.run_id,
+              ),
+          ),
+        );
+        const chosen = all.find((r) => r.run_id === sel[role]) || all.at(-1);
+        if (chosen) {
+          menu.value = chosen.run_id;
+          buffers[role] = chosen;
+        }
+      }
+      if (!keep) {
+        $("basis").value = a.plot || "counts";
+        $("baseline").value = a.baseline_mode || "none";
+        $("overlay").checked = !!a.overlay;
+        $("detector").value = a.detector || "recorded";
+        $("refType").value = a.reference_type || "transmission";
+        $("std").value = a.standard_pct || 100;
+        $("analysisNotes").value = a.notes || "";
+        $("peakLo").value = a.plot ? (a.peak_window_nm?.[0] ?? "") : "";
+        $("peakHi").value = a.plot ? (a.peak_window_nm?.[1] ?? "") : "";
+      }
+    }
+    for (const role of roles)
+      $(role + "Run").onchange = () => {
+        const chosen = project?.runs.find(
+          (r) => r.run_id === val(role + "Run"),
+        );
+        buffers[role] = chosen;
+        if (role === "sample" && chosen) {
+          $("history").value = project.runs.indexOf(chosen);
+          $("history").onchange();
+        } else draw();
+      };
+    $("restore").onclick = async () => {
+      if (active) return;
+      const [id, rid] = JSON.parse(
+        localStorage.getItem("sl_recent_run") || "[]",
+      );
+      if (!id || !Array.from($("saved").options).some((o) => o.value === id))
+        throw Error("No recent experiment in this browser.");
+      $("saved").value = id;
+      await loadSaved();
+      const idx = doc.runs.findIndex((r) => r.run_id === rid);
+      if (idx >= 0) {
+        $("history").selectedIndex = idx;
+        $("history").onchange();
+      }
+    };
+    $("classicData").onclick = () => {
+      const saved = JSON.parse(
+        localStorage.getItem("motras_studio_buffers_v1") || "{}",
+      );
+      const rows = ["role,x,y"];
+      for (const key of roles)
+        for (const p of saved.datasets?.[key] || [])
+          if (Number.isFinite(p.x) && Number.isFinite(p.y))
+            rows.push([key, p.x, p.y].join(","));
+      if (rows.length === 1)
+        throw Error("No Classic buffers found in this browser.");
+      download("classic.csv", rows.join("\r\n"));
+    };
+    function analysis() {
+      const lo = val("peakLo") === "" ? null : num("peakLo"),
+        hi = val("peakHi") === "" ? null : num("peakHi");
+      return {
+        plot: val("basis"),
+        baseline_mode: val("baseline"),
+        reference_type: val("refType"),
+        standard_pct: num("std"),
+        detector: val("detector"),
+        overlay: $("overlay").checked,
+        peak_window_nm: lo == null && hi == null ? [] : [lo, hi],
+        notes: val("analysisNotes"),
+        selected_runs: Object.fromEntries(
+          roles.map((k) => [k, val(k + "Run")]),
+        ),
+      };
+    }
+    $("saveAnalysis").onclick = async () => {
+      if (!projectId || active || offline)
+        throw Error("Open a saved experiment before saving analysis.");
+      const a = analysis();
+      if (
+        a.peak_window_nm.length &&
+        (a.peak_window_nm.some((n) => !Number.isFinite(n)) ||
+          a.peak_window_nm[0] >= a.peak_window_nm[1])
+      )
+        throw Error("Set both peak limits in ascending order or clear both.");
+      project.analysis = (
+        await api("experiments/" + projectId + "/analysis", a, "PUT")
+      ).analysis;
+      put("fault", "");
+      put("mathNote", "Analysis saved · " + project.title);
+      log("Saved analysis");
+    };
+    $("clear").onclick = () => {
+      if (
+        active ||
+        !confirm(
+          "Clear the comparison buffers in this tab? Saved experiments and original scans will remain.",
+        )
+      )
+        return;
+      for (const key of roles) $(key + "Run").value = "";
+      localStorage.removeItem("sl_recent_run");
+      buffers = {};
+      $("basis").value = "counts";
+      $("baseline").value = "none";
+      $("overlay").checked = false;
+      draw();
+      log("Comparison buffers cleared");
+    };
+    $("bufferCSV").onclick = () => {
+      let rows = ["role,run_id,step,x,y,raw,pass_no"];
+      for (const k of roles)
+        if (buffers[k])
+          for (const p of buffers[k].points)
+            rows.push(
+              [k, buffers[k].run_id, p.step, p.x, p.y, p.raw, p.pass_no].join(
+                ",",
+              ),
+            );
+      if (rows.length === 1) throw Error("Choose a buffered run first");
+      download("buffers.csv", rows.join("\r\n"));
+    };
+    $("plotCSV").onclick = () => {
+      if (!displayRows.length) throw Error("No processed data to export");
+      download(
+        "plot.csv",
+        [
+          [
+            run.mode === "kinetic"
+              ? "seconds"
+              : val("scale") === "steps"
+                ? "step"
+                : "wavelength_nm",
+            "step",
+            val("basis"),
+            "sample",
+            "reference",
+            "blank",
+            "sample_run",
+            "reference_run",
+            "blank_run",
+          ],
+          ...displayRows.map((p) => [
+            axis(p),
+            p.step,
+            p.y,
+            p.signal,
+            p.ref,
+            p.dark,
+            run.run_id,
+            buffers.reference?.run_id,
+            buffers.blank?.run_id,
+          ]),
+        ]
+          .map((r) => r.join(","))
+          .join("\r\n"),
+      );
+    };
+    for (const id of [
+      "basis",
+      "detector",
+      "overlay",
+      "baseline",
+      "refType",
+      "std",
+      "density",
+      "peakLo",
+      "peakHi",
+    ])
+      $(id).oninput = draw;
+    for (const opt of $("channel").options)
+      $("detector").add(new Option(opt.text, opt.value));
+    $("setupSignal").onchange = () => {
+      $("basis").value = val("setupSignal");
+      draw();
+    };
+    $("basis").onchange = () => {
+      if (["counts", "intensity"].includes(val("basis")))
+        $("setupSignal").value = val("basis");
+    };
+    function technique() {
+      $("notes").placeholder = {
+        Spectrum: "Source, slit width, optical path",
+        PL: "Excitation nm, power, filters",
+        EL: "Bias V, current mA, frequency",
+        TL: "Start °C, ramp °C/min, dose",
+        CL: "Beam kV, current nA, vacuum",
+        D2: "Lamp, slit and reference",
+      }[val("tech")];
+      $("geometry").value =
+        val("tech") === "Spectrum" ? "transmission" : "emission";
+      if (val("tech") === "Spectrum") $("mode").value = "scan";
+      if (val("tech") === "TL") $("mode").value = "kinetic";
+      settings();
+    }
+    $("tech").onchange = technique;
+    for (let id of ["mode", "lo", "hi", "speed"]) $(id).oninput = settings;
+    function menus(id, list) {
+      let old = val(id);
+      $(id).replaceChildren(...list.map((x) => new Option(x, x)));
+      if (list.includes(old)) $(id).value = old;
+      if (!list.length) $(id).add(new Option("No port available", ""));
+    }
+    let attached = false;
+    function updatePorts() {
+      const st = info.serial;
+      const available = info.ports.filter(
+        (p) => p !== "COM12" && p !== (st?.port || info.active?.params.port),
+      );
+      if (!attached) menus("board", available);
+      $("board").disabled = attached || !available.length;
+      $("attach").hidden = attached;
+      $("close").hidden = !attached;
+      $("attach").disabled =
+        offline || busy || !val("board") || !!active || !!info.active;
+      $("release").hidden = attached || offline;
+      $("outputs").disabled = !attached || offline;
+      put(
+        "boardState",
+        attached
+          ? "Connected · " + val("board")
+          : offline
+            ? "Preview only · use port 8000"
+            : available.length
+              ? "Select a separate USB port"
+              : "Plug in a second board, then refresh",
+      );
+      put(
+        "specState",
+        offline
+          ? "Read-only preview"
+          : info.active
+            ? "Acquisition in progress"
+            : st?.connected
+              ? st.port + " open · " + st.baud + " baud"
+              : "Select a serial port",
+      );
+      $("link").classList.toggle("open", !!st?.connected && !offline);
+      $("boardState").classList.toggle("online", attached);
+    }
+    $("release").onclick = () => {
+      if (
+        confirm(
+          "Send OFF and close the external Arduino session, including any session in another tab?",
+        )
+      )
+        control("close");
+    };
+    $("rescan").onclick = async () => {
+      $("rescan").disabled = true;
+      try {
+        info = await api("studio/info");
+        updatePorts();
+        if (!attached && !val("board"))
+          put("boardState", "No second port found · check USB cable");
+      } finally {
+        $("rescan").disabled = false;
+      }
+    };
+    async function refresh() {
+      offline = await api("offline");
+      info = await api("studio/info");
+      const st = info.serial;
+      put(
+        "link",
+        offline
+          ? "Read-only preview"
+          : info.active
+            ? "Instrument occupied"
+            : st.connected
+              ? "Port open · " + st.port
+              : "Disconnected",
+      );
+      settings();
+      menus("port", [
+        ...new Set([...info.ports, ...(st?.port ? [st.port] : [])]),
+      ]);
+      $("baud").disabled = !!st?.connected || offline;
+      if (st?.connected) $("baud").value = st.baud;
+      for (const id of ["newExp", "lock", "preview", "saveAnalysis"])
+        $(id).disabled = offline;
+      updatePorts();
+      if (st?.connected) $("port").value = st.port;
+      put("connect", st?.connected ? "Disconnect" : "Connect");
+      $("port").disabled = !!st?.connected;
+      $("connect").disabled = offline || (!st?.connected && !val("port"));
+      $("verify").disabled =
+        offline || !st?.connected || !!info.active || !info.sync_version;
+      $("aux").disabled = offline;
+      $("start").disabled = offline || !st?.connected || !!info.active;
+      const old = val("saved"),
+        list = (await api("experiments")).experiments;
+      const session = val("session");
+      $("session").length = 1;
+      for (const d of list)
+        $("session").add(
+          new Option(d.title + " · " + d.run_count + " runs", d.exp_id),
+        );
+      $("session").value = session;
+      $("saved").length = 2;
+      for (const d of list.reverse())
+        if (d.run_count)
+          $("saved").add(
+            new Option(d.title + " · " + d.exp_id.slice(4, 19), d.exp_id),
+          );
+      $("saved").value = old || "wide";
+      if (!val("saved")) $("saved").value = "wide";
+      if (info.active && !active) watch(info.active);
+    }
+    function show(r, title) {
+      run = r;
+      clearCandidate();
+      put(
+        "lampSource",
+        "Displayed · " + title + " · " + (r.run_id || r.source || ""),
+      );
+      $("recipe").hidden =
+        !r.params?.range_unit ||
+        r.mode === "kinetic" ||
+        r.params.range_unit === "legacy";
+      $("status").title = r.run_id || "";
+      $("detectorBox").hidden = r.mode !== "kinetic";
+      $("scale").disabled = r.mode === "kinetic";
+      log(
+        title +
+          " · " +
+          (r.role || r.params?.role || "saved") +
+          " · " +
+          (r.status || "loaded"),
+      );
+      put("name", title);
+      put(
+        "status",
+        (r.status || "Saved data") +
+          " · " +
+          (r.mode === "kinetic" ? "Kinetics" : "Spectrum"),
+      );
+      put("fault", r.error || "");
+      if (!active && r.run_id && projectId)
+        try {
+          localStorage.setItem(
+            "sl_recent_run",
+            JSON.stringify([projectId, r.run_id]),
+          );
+        } catch {}
+      put(
+        "meta",
+        [
+          r.role || r.params?.role,
+          r.params?.run_name,
+          r.params?.technique,
+          r.params?.conditions,
+          r.params?.eht != null ? "EHT " + r.params.eht + " V" : "",
+          r.signal,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      );
+      draw();
+    }
+    async function loadSaved() {
+      if (active) return;
+      const id = val("saved"),
+        label = $("saved").selectedOptions[0].text;
+      $("history").hidden = true;
+      if (id.startsWith("exp_")) {
+        doc = await api("experiments/" + id);
+        if (val("saved") !== id || active) return;
+        $("session").value = id;
+        selectBuffers(doc);
+        const h = $("history");
+        h.replaceChildren(
+          ...doc.runs.map(
+            (r, i) =>
+              new Option(
+                i + 1 + " · " + r.role + " · " + r.mode + " · " + r.status,
+                i,
+              ),
+          ),
+        );
+        const savedSample = doc.analysis?.selected_runs?.sample;
+        const savedIndex = doc.runs.findIndex((r) => r.run_id === savedSample);
+        h.selectedIndex = savedIndex >= 0 ? savedIndex : h.length - 1;
+        h.hidden = false;
+        h.onchange();
+      } else {
+        const data = await api("studio/saved/" + id);
+        if (val("saved") !== id || active) return;
+        $("session").value = "";
+        selectBuffers(null);
+        $("scale").value = "reference";
+        show({ points: data, source: id, mode: "scan" }, label);
+      }
+    }
+    $("history").onchange = () => {
+      const r = doc.runs[+val("history")];
+      if (!r) return;
+      $("scale").value =
+        r.mode === "scan" &&
+        !["manual", "reference"].includes(r.params?.profile)
+          ? "reference"
+          : "recorded";
+      if (r.status === "completed" && roles.includes(r.role)) {
+        buffers[r.role] = r;
+        $(r.role + "Run").value = r.run_id;
+      }
+      show(r, doc.title);
+    };
+    $("saved").onchange = loadSaved;
+    $("scale").onchange = draw;
+    $("refresh").onclick = async () => {
+      await refresh();
+      log("Refreshed connections and experiment list");
+    };
+
+    function coefficients(r) {
+      const p = r.params;
+      if (r.scale_nm) return r.scale_nm;
+      if (p?.profile === "manual") {
+        const [s1, w1, s2, w2] = p.anchors,
+          a = (w2 - w1) / (s2 - s1);
+        return [a, w1 - s1 * a + p.axis_offset_nm];
+      }
+      const [a, b] = info.scales[p?.profile || "reference"];
+      return [a, b + (p?.axis_offset_nm || 0)];
+    }
+    function wavelength(p) {
+      const [a, b] =
+        val("scale") === "recorded" || val("scale") === "steps"
+          ? coefficients(run)
+          : plotScale(val("scale"));
+      return p.step == null ? p.x : a * p.step + b;
+    }
+    function axis(p) {
+      return val("scale") === "steps" && p.step != null
+        ? p.step
+        : wavelength(p);
+    }
+    function signal(p) {
+      return run.mode === "kinetic" && val("detector") !== "recorded"
+        ? p[val("detector")]
+        : p.y;
+    }
+    function compatible(r) {
+      if (
+        !r ||
+        !run.params ||
+        !r.params ||
+        r.params.eht !== run.params.eht ||
+        r.params.geometry !== run.params.geometry ||
+        r.params.technique !== run.params.technique ||
+        r.params.port !== run.params.port
+      )
+        return false;
+      const a = r.params,
+        b = run.params;
+      if (run.mode === "kinetic")
+        return (
+          r.mode === "kinetic" &&
+          a.target_lambda === b.target_lambda &&
+          Math.round((a.target_lambda + a.zero_offset_nm) * 10) ===
+            Math.round((b.target_lambda + b.zero_offset_nm) * 10) &&
+          coefficients(r).every(
+            (n, i) => Math.abs(n - coefficients(run)[i]) < 1e-7,
+          ) &&
+          (val("detector") !== "recorded" || a.channel === b.channel)
+        );
+      return (
+        r.mode !== "kinetic" &&
+        r.points[0]?.step != null &&
+        coefficients(r).every(
+          (n, i) => Math.abs(n - coefficients(run)[i]) < 1e-7,
+        )
+      );
+    }
+    function lookup(r) {
+      if (!compatible(r)) return () => null;
+      if (run.mode === "kinetic") {
+        const values = r.points
+          .map(signal)
+          .filter((v) => Number.isFinite(v) && v < 4094);
+        const m =
+          values.length === r.points.length
+            ? values.reduce((s, v) => s + v, 0) / values.length
+            : null;
+        return () => m;
+      }
+      const map = new Map(
+        r.points.map((p) => [p.step, p.clipped || p.y >= 4094 ? null : p.y]),
+      );
+      return (p) => map.get(p.step) ?? null;
+    }
+    function compute(raw) {
+      const basis = val("basis"),
+        baseline = val("baseline"),
+        ratio = ["absorbance", "transmittance", "reflectance"].includes(basis),
+        dark = baseline === "blank_subtract",
+        refl = basis === "reflectance",
+        ref = buffers.reference,
+        blank = buffers.blank;
+      overlays = [];
+      notice = "";
+      const fail = (msg) => {
+        notice = msg;
+        return [];
+      };
+      if (!raw.length) return [];
+      if (
+        (ratio || dark) &&
+        run.role !== "sample" &&
+        run.params?.role !== "sample"
+      )
+        return fail("Select a sample run for this calculation.");
+      if (ratio && (!compatible(ref) || ref === run))
+        return fail(
+          "Select a matching reference in Run comparison. Verify technique, geometry, calibration, detector, port and EHT.",
+        );
+      if (dark && (!compatible(blank) || blank === run))
+        return fail("Select a matching blank in Run comparison.");
+      if (ratio && baseline === "min_subtract")
+        return fail("Use None or Subtract blank for ratios.");
+      if (
+        ratio &&
+        (val("refType") !== (refl ? "reflection" : "transmission") ||
+          run.params.geometry !== val("refType"))
+      )
+        return fail(
+          "Use matching " +
+            (refl ? "reflection" : "transmission") +
+            " optics and reference geometry.",
+        );
+      if (refl && !(num("std") > 0 && num("std") <= 100))
+        return fail("Standard reflectance must be above 0 and at most 100%.");
+      const reference = lookup(ref),
+        blankAt = lookup(blank);
+      const low = raw.reduce(
+        (m, p) => (Number.isFinite(signal(p)) ? Math.min(m, signal(p)) : m),
+        Infinity,
+      );
+      const rows = [];
+      let skipped = 0,
+        gap = true;
+      for (const p of raw) {
+        if (val("density") === "grid" && p.on_grid === false) continue;
+        const q = signal(p),
+          b = blankAt(p),
+          r = reference(p),
+          offset = dark ? b : baseline === "min_subtract" ? low : 0;
+        let y = q - offset;
+        if (
+          !Number.isFinite(q) ||
+          offset == null ||
+          ((dark || ratio) && (p.clipped || q >= 4094)) ||
+          (ratio && (r == null || r <= offset || y < 0))
+        ) {
+          skipped++;
+          gap = true;
+          continue;
+        }
+        if (ratio) {
+          const fraction = y / (r - offset);
+          y =
+            basis === "absorbance"
+              ? -Math.log10(fraction)
+              : fraction * (refl ? num("std") : 100);
+        }
+        if (!Number.isFinite(y)) {
+          skipped++;
+          gap = true;
+          continue;
+        }
+        rows.push({ ...p, y, signal: q, ref: r, dark: b, gap });
+        gap = false;
+      }
+      if (!ratio && !dark && baseline === "none" && $("overlay").checked) {
+        for (const k of roles) {
+          const other = buffers[k];
+          if (
+            !other ||
+            other === run ||
+            other.run_id === run.run_id ||
+            !compatible(other)
+          )
+            continue;
+          const series = [
+            ...new Map(other.points.map((p) => [p.step ?? p.x, p])).values(),
+          ]
+            .map((p) => ({ ...p, y: signal(p) }))
+            .filter((p) => Number.isFinite(p.y))
+            .sort((a, b) => axis(a) - axis(b));
+          overlays.push({
+            k,
+            series,
+            color: {
+              reference: "#fff7e8",
+              blank: "#ac9cff",
+              sample: "#8bdbdb",
+            }[k],
+          });
+        }
+      }
+      notice = [
+        skipped
+          ? skipped + " invalid, clipped or unmatched points omitted."
+          : "",
+        ratio && run.mode === "kinetic"
+          ? "Kinetic ratios use the mean of each comparison run."
+          : "",
+        baseline !== "none" || ratio
+          ? $("overlay").checked
+            ? "Raw overlays are hidden for derived plots."
+            : ""
+          : "",
+        ...overlays.map((o) => o.k + " overlay"),
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return rows;
+    }
+    $("log").onchange = () => {
+      $("syncOptions").hidden = !$("log").checked;
+    };
+    $("waitFor").onchange = () => {
+      $("gate").hidden = !$("waitFor").checked;
+    };
+    if ($("expand"))
+      $("expand").onclick = () => {
+        const on = document.body.classList.toggle("focus");
+        put("expand", on ? "Show controls" : "Focus plot");
+        draw();
+      };
+    function timingPlot() {
+      const arr = run.points,
+        key = run.params?.sync_channel;
+      $("timeline").hidden = !run.params?.log_accessory || !key;
+      if ($("timeline").hidden) return;
+      const matched = arr.filter((p) => p.accessory?.[key] != null);
+      const used = new Set(matched.map((p) => p.accessory.frame_id));
+      const largest = matched.reduce(
+        (a, p) => Math.max(a, Math.abs(p.sync_delta_ms)),
+        0,
+      );
+      put(
+        "trackTitle",
+        Array.from($("syncChannel").options).find((o) => o.value === key)
+          ?.text || key,
+      );
+      put(
+        "coverage",
+        matched.length +
+          " / " +
+          arr.length +
+          " matched · " +
+          used.size +
+          " unique",
+      );
+      put(
+        "quality",
+        [
+          active ? "Live · previous" : run.params.sync_mode,
+          "Max |Δt| " + largest.toFixed(1) + " ms",
+          matched.some((p) => p.sync_quality === "receipt")
+            ? "Legacy receipt times"
+            : "Software timing",
+          run.synchronization?.error,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      );
+      const c = $("auxTrace"),
+        g = c.getContext("2d"),
+        w = c.clientWidth,
+        h = c.clientHeight,
+        d = devicePixelRatio;
+      c.width = w * d;
+      c.height = h * d;
+      g.scale(d, d);
+      g.fillStyle = "#adc5de";
+      g.font = "12px Segoe UI";
+      if (!matched.length) {
+        g.fillText("No readings inside the time window", 8, 50);
+        return;
+      }
+      let min = Infinity,
+        max = -Infinity;
+      for (let p of matched) {
+        min = Math.min(min, p.accessory[key]);
+        max = Math.max(max, p.accessory[key]);
+      }
+      if (max === min) {
+        max += 0.5;
+        min -= 0.5;
+      }
+      const start = arr[0].host_s,
+        span = Math.max(0.001, arr.at(-1).host_s - start);
+      for (let i = 0; i <= 2; i++) {
+        const y = 14 + i * 46;
+        g.fillStyle = "#32465b";
+        g.fillRect(70, y, w - 88, 1);
+        g.fillStyle = "#bbcee4";
+        g.fillText(+(max - (i * (max - min)) / 2).toPrecision(5), 1, y + 4);
+      }
+      g.fillText(
+        "Elapsed from first point · " + span.toFixed(2) + " s",
+        70,
+        128,
+      );
+      g.strokeStyle = "#bcadff";
+      g.fillStyle = "#bcadff";
+      g.lineWidth = 1.5;
+      g.beginPath();
+      let prev = null;
+      for (let p of arr) {
+        if (!p.accessory) {
+          prev = null;
+          continue;
+        }
+        let x = 70 + ((p.host_s - start) / span) * (w - 88),
+          y = 14 + ((max - p.accessory[key]) / (max - min)) * 92;
+        if (prev !== null) {
+          g.lineTo(x, prev);
+          g.lineTo(x, y);
+        } else g.moveTo(x, y);
+        g.fillRect(x - 1, y - 1, 2, 2);
+        prev = y;
+      }
+      g.stroke();
+    }
+    function draw() {
+      timingPlot();
+      if (!info) return;
+      const kin = run.mode === "kinetic",
+        scale = val("scale"),
+        fit =
+          ["reference", "lamp"].includes(scale) ||
+          (scale === "recorded" &&
+            ["reference", "d2", "manual"].includes(run.params?.profile));
+      const unit = kin
+        ? "Elapsed time (s)"
+        : scale === "steps"
+          ? "Motor step"
+          : "Estimated wavelength (nm)";
+      let latest = new Map(),
+        n = 0,
+        clip = 0,
+        peak,
+        stale = 0;
+      for (const p of run.points) {
+        latest.set(p.step ?? n++, p);
+        if (run.params?.log_accessory && !p.accessory) stale++;
+      }
+      const raw = [...latest.values()].sort((a, b) => axis(a) - axis(b));
+      points = displayRows = compute(raw);
+      const q = analysis();
+      put(
+        "mathNote",
+        q.plot === "absorbance"
+          ? "A = −log₁₀ T"
+          : q.plot === "transmittance"
+            ? "%T = 100 × sample / reference"
+            : q.plot === "reflectance"
+              ? "%R = standard % × sample / reference"
+              : "Raw signal in detector units. Intensity is not radiometrically calibrated.",
+      );
+      const region = points.filter(
+        (p) =>
+          (!val("peakLo") || wavelength(p) >= num("peakLo")) &&
+          (!val("peakHi") || wavelength(p) <= num("peakHi")),
+      );
+      const best = region.reduce((m, p) => (!m || p.y > m.y ? p : m), null);
+      put(
+        "peakResult",
+        best
+          ? "Window maximum " +
+              fmt(best.y) +
+              " at " +
+              fmt(wavelength(best)) +
+              (kin ? " s" : " nm") +
+              " · Mean " +
+              fmt(region.reduce((a, p) => a + p.y, 0) / region.length)
+          : "No valid points in this window",
+      );
+      put("signalLabel", titles[val("basis")]);
+      clip = raw.filter((p) => p.clipped || signal(p) >= 4094).length;
+      for (const p of points) {
+        if (!peak || peak.y < p.y) peak = p;
+      }
+      put("count", points.length.toLocaleString());
+      put("clip", clip);
+      put("max", fmt(peak?.y));
+      put(
+        "at",
+        peak ? axis(peak).toFixed(kin ? 3 : scale === "steps" ? 0 : 2) : "—",
+      );
+      put(
+        "atLabel",
+        kin ? "At time (s)" : scale === "steps" ? "At step" : "At estimated nm",
+      );
+      const [a, b] =
+        scale === "recorded" ? coefficients(run) : plotScale(scale) || [1, 0];
+      put(
+        "formula",
+        !kin && peak && peak.step == null
+          ? "Legacy run • no transform available."
+          : kin
+            ? run.params
+              ? "Kinetic target " +
+                run.params.target_lambda +
+                " nm · requested step " +
+                Math.round(
+                  10 *
+                    (run.params.target_lambda +
+                      (run.params.zero_offset_nm || 0)),
+                ) +
+                " · " +
+                (run.params.profile || "legacy") +
+                " scale · position unverified."
+              : "Kinetic trace"
+            : scale === "steps"
+              ? "Raw motor coordinate."
+              : "λ ≈ " +
+                a.toFixed(8) +
+                " × step " +
+                (b < 0 ? "− " : "+ ") +
+                Math.abs(b).toFixed(5) +
+                " nm",
+      );
+      const displayed = scale === "recorded" ? run.params?.profile : scale;
+      put(
+        "axisSource",
+        kin || scale === "steps" || (peak && peak.step == null)
+          ? ""
+          : displayed === "reference"
+            ? "D₂ on BaSO₄ · 240–800 nm file only. Step 5192.519 → 482.180 nm and 6858.305 → 652.952 nm. Before any extra offset, the 576.684 nm check maps to 578.080 nm (+1.396 nm)."
+            : displayed === "lamp" || displayed === "manual"
+              ? "Two-point fit · " +
+                (displayed === "lamp" ? lamp.anchors : run.params.anchors).join(
+                  " / ",
+                ) +
+                " (step, nm, step, nm). Verify with a third peak."
+              : "Historical scale as recorded.",
+      );
+      const warnings = notice ? [notice] : [];
+      if (kin && points.length)
+        warnings.push(
+          "Detector " +
+            (val("detector") === "recorded"
+              ? run.params?.channel || run.signal
+              : val("detector")),
+        );
+      if (clip)
+        warnings.push(
+          "Clipping at " +
+            clip +
+            " positions. Peak height and location may be unreliable.",
+        );
+      if (!kin && scale !== "steps")
+        warnings.push("Unverified wavelength axis.");
+      if (!kin && run.points.length && run.points[0].step == null)
+        warnings.push("Legacy x values only. Raw motor steps unavailable.");
+      if (
+        run.params?.scan_speed === "slow" &&
+        !kin &&
+        run.points.some((p) => p.pass_no === 2)
+      ) {
+        const peaks = [1, 2].map((i) =>
+          run.points
+            .filter((p) => p.pass_no === i)
+            .reduce((q, p) => (q.raw >= p.raw ? q : p)),
+        );
+        warnings.push(
+          "Raw maxima at steps " + peaks.map((p) => p.step).join(" and ") + ".",
+        );
+      }
+      if (run.params?.scan_speed === "slow" && !kin)
+        warnings.push(
+          "Two-pass mean where paired. " +
+            run.points.filter((p) => p.pass_no === 2).length +
+            " matched positions. Check raw passes for drift.",
+        );
+      if (stale) warnings.push(stale + " missing external readings.");
+      put("warning", warnings.join(" "));
+      $("warning").hidden = !warnings.length;
+      const c = $("graph"),
+        w = c.clientWidth,
+        h = c.clientHeight,
+        d = devicePixelRatio;
+      c.width = w * d;
+      c.height = h * d;
+      const g = c.getContext("2d");
+      g.scale(d, d);
+      put("cursor", "");
+      c.onpointermove = null;
+      if (!peak) return;
+      const l = 57,
+        r = w - 26,
+        t = 27,
+        bt = h - 48,
+        min = axis(points[0]),
+        span = axis(points.at(-1)) - min || 1;
+      const [bottom, top] = [points, ...overlays.map((o) => o.series)].reduce(
+        ([lo, hi], list) => [
+          list.reduce((m, p) => Math.min(m, p.y), lo),
+          list.reduce((m, p) => Math.max(m, p.y), hi),
+        ],
+        [0, 0],
+      );
+      const low = bottom * 1.04,
+        high = top > 0 ? top * 1.07 : bottom < 0 ? 0 : 1;
+      const x = (v) => l + ((r - l) * (v - min)) / span,
+        y = (v) => bt - ((bt - t) * (v - low)) / (high - low);
+      if (!kin && fit && peak.step != null) {
+        g.fillStyle = "#191813";
+        const bounds =
+          scale === "lamp"
+            ? [lamp.anchors[0], lamp.anchors[2]]
+            : scale === "recorded" && run.params?.profile === "manual"
+              ? [run.params.anchors[0], run.params.anchors[2]]
+              : [5192.519, 6858.305];
+        let x1 = Math.min(r, Math.max(l, x(a * bounds[0] + b))),
+          x2 = Math.min(r, Math.max(l, x(a * bounds[1] + b)));
+        g.fillRect(l, t, x1 - l, bt - t);
+        g.fillRect(x2, t, r - x2, bt - t);
+      }
+      g.fillStyle = "#d7d4c7";
+      g.font = "12px Segoe UI";
+      g.fillText(titles[val("basis")], 4, 15);
+      for (let j = 0; j <= 4; j++) {
+        const v = low + (j * (high - low)) / 4;
+        g.textAlign = "right";
+        g.fillText(v.toFixed(high < 10 ? 2 : 0), l - 7, y(v) + 4);
+        g.fillStyle = "#35342e";
+        g.fillRect(l, y(v), r - l, 1);
+        g.fillStyle = "#d7d4c7";
+      }
+      g.textAlign = "center";
+      const ticks = w < 500 ? 3 : 7;
+      for (let j = 0; j <= ticks; j++) {
+        let v = min + (span * j) / ticks;
+        g.fillText(v.toFixed(span < 10 ? 2 : 1), x(v), bt + 17);
+      }
+      g.fillText(unit, (l + r) / 2, h - 5);
+      g.save();
+      g.beginPath();
+      g.rect(l, t, r - l, bt - t);
+      g.clip();
+      for (const o of overlays) {
+        g.setLineDash([5, 4]);
+        g.strokeStyle = o.color;
+        g.beginPath();
+        for (const p of o.series) g.lineTo(x(axis(p)), y(p.y));
+        g.stroke();
+      }
+      g.setLineDash([]);
+      g.strokeStyle = "#ff602e";
+      g.lineWidth = 1.55;
+      g.beginPath();
+      for (const p of points) {
+        if (p.gap) g.moveTo(x(axis(p)), y(p.y));
+        else g.lineTo(x(axis(p)), y(p.y));
+      }
+      g.stroke();
+      g.restore();
+      g.fillStyle = "#ff5524";
+      g.beginPath();
+      g.arc(x(axis(peak)), y(peak.y), 3.6, 0, 7);
+      g.fill();
+      put("cursor", "Move over plot to inspect a reading");
+      c.onpointermove = (e) => {
+        const v = min + (span * (e.offsetX - l)) / (r - l),
+          p = points.reduce((q, z) =>
+            Math.abs(axis(z) - v) < Math.abs(axis(q) - v) ? z : q,
+          );
+        put(
+          "cursor",
+          (p.step != null ? "Step " + p.step + "  ·  " : "") +
+            axis(p).toFixed(3) +
+            " " +
+            (kin ? "s" : scale === "steps" ? "steps" : "nm") +
+            "  ·  " +
+            fmt(p.y) +
+            " " +
+            titles[val("basis")] +
+            (p.accessory
+              ? "  ·  " +
+                p.accessory.device +
+                " " +
+                (p.accessory.temperature_C ?? "—") +
+                " °C"
+              : ""),
+        );
+      };
+    }
+    window.onresize = draw;
+    function download(ext, data) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([data], { type: "text/plain" }));
+      a.download = (run.run_id || run.source || "measurement") + "." + ext;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    $("json").onclick = () =>
+      download(
+        "json",
+        JSON.stringify(
+          {
+            run,
+            analysis: analysis(),
+            display: val("scale"),
+            scales: {
+              reference: info.scales.reference,
+              lamp: lamp ? lampScale() : undefined,
+            },
+            lamp_fit: val("scale") === "lamp" ? lamp : undefined,
+          },
+          null,
+          2,
+        ),
+      );
+    $("csv").onclick = () => {
+      const keys = [
+        ...new Set(run.points.flatMap((p) => Object.keys(p))),
+      ].filter((k) => k !== "accessory");
+      const aux = [
+        "device",
+        "armed",
+        "light_pct",
+        "temperature_C",
+        "field_V_cm",
+        "fault",
+        "rtd_C",
+        "thermocouple_C",
+        "target_C",
+        "heater_on",
+        "supply_on",
+        "set_V",
+        "voltage_V",
+        "current_A",
+        "coil_A",
+        "Bz_mT",
+        "excitation_nm",
+        "motion",
+        "model",
+        "age_s",
+        "frame_id",
+        "sample_id",
+        "sync_source",
+        "rx_s",
+        "sample_s",
+        "rtt_ms",
+        "report_ms",
+        "rtd_ms",
+        "tc_ms",
+        "hall_ms",
+        "feedback_ms",
+        "smu_ms",
+      ];
+      const label =
+        run.mode === "kinetic"
+          ? "time_s"
+          : run.points[0]?.step == null
+            ? "legacy_x"
+            : val("scale") === "steps"
+              ? "motor_step"
+              : val("scale") + "_nm_unverified";
+      download(
+        "csv",
+        [
+          [
+            label,
+            "display_extrapolated",
+            "role",
+            "technique",
+            "geometry",
+            "nm_per_step",
+            "A0_nm",
+            "sync_channel",
+            "origin_utc",
+            ...keys,
+            ...aux,
+          ],
+          ...run.points.map((p) => [
+            axis(p),
+            p.step != null && val("scale") === "lamp"
+              ? p.step < lamp.anchors[0] || p.step > lamp.anchors[2]
+              : p.step != null && val("scale") === "reference"
+                ? p.step < 5192.519 || p.step > 6858.305
+                : val("scale") === "recorded"
+                  ? p.extrapolated
+                  : "",
+            run.role,
+            run.params?.technique,
+            run.params?.geometry,
+            ...(run.mode === "kinetic" ? ["", ""] : coefficients(run)),
+            run.params?.sync_channel,
+            run.synchronization?.origin_utc,
+            ...keys.map((k) => p[k]),
+            ...aux.map((k) => p.accessory?.[k]),
+          ]),
+        ]
+          .map((r) => r.join(","))
+          .join("\r\n"),
+      );
+    };
+    $("verify").onclick = async () => {
+      $("verify").disabled = true;
+      try {
+        const v = await api("studio/firmware", {});
+        put(
+          "specState",
+          v.port + " · Firmware " + v.firmware + " · " + v.reply,
+        );
+      } finally {
+        $("verify").disabled = false;
+      }
+    };
+    $("connect").onclick = async () => {
+      await api(
+        "experiments/serial/" +
+          (info.serial.connected ? "disconnect" : "connect"),
+        { port: val("port"), baud: num("baud") },
+      );
+      await refresh();
+    };
+    function lockUI(on) {
+      for (let key of [
+        "setup",
+        "specLink",
+        "saved",
+        "refresh",
+        "history",
+        "rescan",
+      ])
+        $(key).disabled = on;
+      $("start").disabled = on || offline || !info.serial?.connected;
+      $("attach").disabled = on || offline || !val("board");
+      $("stop").disabled = !on;
+      $("progress").hidden = !on;
+      for (const r of roles) $(r + "Run").disabled = on;
+      if (on) document.body.classList.remove("focus");
+      if ($("expand")) {
+        $("expand").disabled = on;
+        put("expand", "Focus plot");
+      }
+      put("live", on ? (active ? "LIVE" : "Starting…") : "");
+      $("stop").disabled = !active || !on;
+    }
+    $("start").onclick = async () => {
+      const p = {
+        mode: val("mode"),
+        role: val("role"),
+        geometry: val("geometry"),
+        run_name: val("title").trim(),
+        baud: info.serial.baud,
+        zero_offset_nm: 0,
+        locked_steps: lockSteps,
+        port: info.serial.port,
+        technique: val("tech"),
+        conditions: val("notes"),
+        scan_speed: val("speed"),
+        profile: "nominal",
+        channel: val("channel"),
+        start_lambda: num("lo") / 10,
+        end_lambda: num("hi") / 10,
+        target_lambda: num("nm"),
+        duration_s: num("duration"),
+        sample_interval_s: num("interval"),
+        eht: num("eht"),
+        log_accessory: $("log").checked,
+      };
+      if (!info.workflow_version)
+        throw Error("Reload the upgraded backend before acquiring.");
+      if (p.mode === "scan") {
+        Object.assign(p, plan());
+        if (val("profile") === "lamp" && !$("manual").checked)
+          p.conditions += "\nLamp fit from " + lamp.source + " · " + lamp.date;
+      }
+      if (p.mode === "kinetic") {
+        if(info.home_command!=="SEEK0" || info.positioning_command!=="GOTOST")throw Error("Restart the updated server before positioning.");
+        const k = kineticPlan();
+        Object.assign(p, k.request, {
+          profile: k.profile,
+          anchors: k.anchors,
+          axis_offset_nm: k.axis_offset_nm,
+        });
+        p.conditions += "\nKinetic position · " + k.label;
+        p.start_lambda = 400;
+        p.end_lambda = 410;
+      }
+      if (p.log_accessory) {
+        if (!attached || !info.sync_version)
+          throw Error("Connect an Arduino on the upgraded server first.");
+        Object.assign(p, {
+          sync_channel: val("syncChannel"),
+          sync_mode: val("matching"),
+          sync_window_ms: num("maxGap"),
+        });
+        if (!Number.isInteger(p.sync_window_ms) || !$("maxGap").checkValidity())
+          throw Error("Use a timing window from 10 to 2000 ms");
+        if ($("waitFor").checked) {
+          if (
+            !Number.isFinite(num("goal")) ||
+            !(num("band") > 0) ||
+            !(num("hold") >= 1) ||
+            !(num("giveUp") > num("hold"))
+          )
+            throw Error("Check the target, tolerance, hold and timeout");
+          Object.assign(p, {
+            sync_target: num("goal"),
+            sync_tolerance: num("band"),
+            sync_hold_s: num("hold"),
+            sync_timeout_s: num("giveUp"),
+          });
+        }
+      }
+      if (
+        p.mode === "kinetic" &&
+        (!Number.isFinite(p.target_lambda + p.zero_offset_nm) ||
+          p.target_lambda + p.zero_offset_nm < 200 ||
+          p.target_lambda + p.zero_offset_nm > 1000 ||
+          !(p.duration_s > 0 && p.sample_interval_s > 0))
+      )
+        throw Error("Check kinetic wavelength, duration and interval.");
+      if (!Number.isInteger(p.eht) || p.eht < 0 || p.eht > 600)
+        throw Error(
+          "Enter an integer EHT within the configured 0–600 V range.",
+        );
+      if (
+        !confirm(
+          "Start " +
+            p.role +
+            " · " +
+            p.technique +
+            " " +
+            p.mode +
+            (p.mode === "scan"
+              ? " · steps " + p.step_from + " to " + (p.step_to - 1)
+              : " · " + kineticPlan().label) +
+            " on " +
+            p.port +
+            " at EHT " +
+            p.eht +
+            " V? Confirm idle instrument, approved settings and enclosure closed.",
+        )
+      )
+        return;
+      lockUI(true);
+      try {
+        const title =
+          val("title").trim() ||
+          p.technique + " " + new Date().toLocaleString();
+        const exp =
+          val("session") || (await api("experiments", { title })).exp_id;
+        if (exp !== projectId) selectBuffers(await api("experiments/" + exp));
+        $("scale").value = "recorded";
+        $("basis").value = val("setupSignal");
+        $("baseline").value = "none";
+        $("detector").value = "recorded";
+        const result = await api("experiments/" + exp + "/runs/start", p);
+        lockSteps = null;
+        put("lockState", "Lock expired after start");
+        show(
+          {
+            params: p,
+            role: p.role,
+            mode: p.mode,
+            points: [],
+            run_id: result.run_id,
+          },
+          title,
+        );
+        watch({ exp, run: result.run_id });
+      } catch (e) {
+        lockUI(false);
+        throw e;
+      }
+    };
+    function path() {
+      return "experiments/" + active.exp + "/runs/" + active.run;
+    }
+    $("stop").onclick = async () => {
+      await api(path() + "/stop", {});
+      $("stop").disabled = true;
+      put("live", "Stop pending · waiting for controller");
+    };
+    function watch(a) {
+      active = a;
+      lockUI(true);
+      if (run.run_id !== a.run)
+        show(
+          { points: [], run_id: a.run, mode: a.mode, params: a.params },
+          "Resumed acquisition",
+        );
+      source = new EventSource("/api/" + path() + "/stream");
+      source.onerror = () => put("fault", "Stream interrupted. Reconnecting…");
+      source.onmessage = async (e) => {
+        const m = JSON.parse(e.data);
+        if (m.point_count - m.new_points.length !== run.points.length)
+          run.points = [];
+        run.points.push(...m.new_points);
+        run.status = m.status;
+        put("fault", m.error || "");
+        put(
+          "status",
+          m.phase.replaceAll("_", " ") +
+            " · " +
+            m.point_count +
+            " readings · " +
+            m.status,
+        );
+        const p = run.params;
+        if (run.mode !== "kinetic" && p) {
+          $("progress").max =
+            (p.step_to && p.range_unit !== "legacy"
+              ? p.step_to - p.step_from
+              : Math.round(10 * (p.end_lambda - p.start_lambda))) *
+            (p.scan_speed === "slow" ? 2 : 1);
+          $("progress").value = m.point_count;
+        } else $("progress").removeAttribute("value");
+        if (m.new_points.length) draw();
+        if (m.done) {
+          source.close();
+          const finalPlot = val("basis");
+          active = null;
+          put("live", "Loading saved run…");
+          $("stop").disabled = true;
+          try {
+            await refresh();
+            $("saved").value = a.exp;
+            if (val("saved")) {
+              await loadSaved();
+              const idx = doc.runs.findIndex((r) => r.run_id === a.run);
+              if (idx >= 0) {
+                $("basis").value = finalPlot;
+                $("history").selectedIndex = idx;
+                $("history").onchange();
+              }
+            }
+            if ($("manual").checked) {
+              $("manual").checked = false;
+              $("axisOffset").value =
+                val("profile") === "preferred" ? preferred.offset : 0;
+              settings();
+            }
+          } finally {
+            if (!active) lockUI(false);
+          }
+        }
+      };
+    }
+    const panels = [
+      ["rtd_C", "MAX31865 · RTD", "°C"],
+      ["thermocouple_C", "MAX31856 · TC", "°C"],
+      ["target_C", "Heater target", "°C"],
+      ["heater_on", "Heater SSR", ""],
+      ["light_pct", "Light command", "%"],
+      ["supply_on", "Supply SSR", ""],
+      ["voltage_V", "SMU readback", "V"],
+      ["current_A", "Sample current", "A"],
+      ["field_V_cm", "Estimated E", "V/cm"],
+      ["coil_A", "Coil command", "A"],
+      ["Bz_mT", "TMAG5273 · Bz", "mT"],
+      ["excitation_nm", "Excitation estimate", "nm"],
+    ];
+    function telemetry(r) {
+      $("readouts").replaceChildren(
+        ...panels.map(([key, label, unit]) => {
+          const el = document.createElement("div"),
+            l = document.createElement("small"),
+            v = document.createElement("b");
+          l.textContent = label;
+          const n = r[key];
+          v.textContent =
+            n == null
+              ? "—"
+              : key.endsWith("_on")
+                ? n
+                  ? "On"
+                  : "Off"
+                : Number(n.toPrecision(6)) + " " + unit;
+          el.append(l, v);
+          return el;
+        }),
+      );
+    }
+    telemetry({});
+    let limits = {},
+      motion = null,
+      position = null;
+    function channel() {
+      let k = val("key"),
+        range = limits[k];
+      put(
+        "limits",
+        range
+          ? "Approved request range " +
+              range.join(" to ") +
+              (k === "excitation_nm" && position == null ? " · home first" : "")
+          : "No commissioned setpoints",
+      );
+      if (range) {
+        $("value").min = range[0];
+        $("value").max = range[1];
+        $("value").step = k === "supply_on" ? 1 : "any";
+      }
+      $("set").disabled =
+        !range ||
+        !armedNow ||
+        !!motion ||
+        (k === "excitation_nm" && position == null);
+      $("home").disabled = !armedNow || !!motion || !limits.home;
+    }
+    let armedNow = false;
+    $("key").onchange = () => {
+      $("value").value = "";
+      channel();
+    };
+    $("home").onclick = () => control("home");
+    let pending = null;
+    function cancelRequest() {
+      pending = null;
+      $("approval").hidden = true;
+    }
+    $("cancelRequest").onclick = cancelRequest;
+    $("approve").onclick = () => {
+      if (pending && !busy) {
+        const task = pending;
+        cancelRequest();
+        control(task.op, task);
+      }
+    };
+    $("value").oninput = cancelRequest;
+    $("key").addEventListener("change", cancelRequest);
+    async function control(op, approved = null) {
+      const home = op === "home",
+        k = home ? "home" : val("key"),
+        v = home ? 1 : num("value");
+      if (["off", "close"].includes(op)) cancelRequest();
+      if (["set", "home", "arm"].includes(op)) {
+        if (
+          op === "set" &&
+          (!limits[k] || !Number.isFinite(v) || !$("value").checkValidity())
+        ) {
+          put(
+            "limits",
+            "Enter a valid value within " + (limits[k] || []).join(" to "),
+          );
+          return;
+        }
+        if (!approved) {
+          pending = { op, k, v };
+          put(
+            "requestLabel",
+            home
+              ? "Home the excitation motor? "
+              : op === "arm"
+                ? "Arm the commissioned controller? Verify local permit and limits. "
+                : "Request " +
+                  $("key").selectedOptions[0].text +
+                  " = " +
+                  v +
+                  "? ",
+          );
+          $("approval").hidden = false;
+          return;
+        }
+        if (
+          k !== approved.k ||
+          (op === "set" && v !== approved.v) ||
+          (op !== "arm" && !armedNow)
+        )
+          return;
+      }
+      if (busy) {
+        if (["off", "close"].includes(op)) setTimeout(() => control(op), 100);
+        return;
+      }
+      clearTimeout(timer);
+      busy = true;
+      $("approve").disabled = true;
+      if (op === "connect") {
+        put("boardState", "Verifying controller…");
+        $("attach").disabled = true;
+      }
+      try {
+        const res = await api("studio/accessory?client=" + client, {
+          op: home ? "set" : op,
+          port: val("board"),
+          key: k,
+          value: home || op === "set" ? v : 0,
+        });
+        attached = res.connected;
+        if (op === "connect") $("accessory").open = true;
+        if (!attached || (armedNow && !res.armed)) cancelRequest();
+        limits = res.limits || {};
+        armedNow = !!res.armed;
+        motion = res.motion;
+        position = res.excitation_nm;
+        for (const opt of $("key").options)
+          opt.disabled = !(opt.value in limits);
+        if (!limits[val("key")])
+          $("key").value = Object.keys(limits).find((k) => k !== "home") || "";
+        $("arm").disabled = armedNow || !Object.keys(limits).length;
+        channel();
+        telemetry(res);
+        put(
+          "telemetry",
+          res.connected
+            ? [
+                res.device === "BENCH" ? "BENCH · SIMULATED" : res.device,
+                res.model ? "Keithley " + res.model : "",
+                armedNow
+                  ? "Armed"
+                  : Object.keys(limits).length
+                    ? "Disarmed"
+                    : "Monitor only",
+                res.fault && res.fault !== "OK" ? "Fault · " + res.fault : "",
+                motion === 2
+                  ? "Homing"
+                  : motion === 1
+                    ? "Moving"
+                    : position != null
+                      ? "Homed"
+                      : "",
+                res.device === "BENCH" ? res.temperature_C + " °C" : "",
+              ]
+                .filter(Boolean)
+                .join(" · ")
+            : "Disconnected",
+        );
+        if (res.connected) timer = setTimeout(() => control("read"), 800);
+      } catch (e) {
+        cancelRequest();
+        attached = false;
+        telemetry({});
+        armedNow = false;
+        limits = {};
+        channel();
+        $("accessory").open = true;
+        put("telemetry", e.message);
+      } finally {
+        busy = false;
+        $("approve").disabled = false;
+        updatePorts();
+      }
+    }
+    for (let id of ["attach", "close", "arm", "set", "off"])
+      $(id).onclick = () => control(id === "attach" ? "connect" : id);
+    async function startup() {
+      if (portable) {
+        $("setup").disabled = $("start").disabled = true;
+        const data = await api("portable/calibration");
+        if (data?.lamp) installLamp(data.lamp);
+        if (data?.preferred) usePreferred(data.preferred);
+        put("fitFile", data ? "Loaded calibration.json beside SmartLab.exe" : "Portable mode · save a fit to create calibration.json beside SmartLab.exe");
+        $("setup").disabled = false;
+      }
+      technique();
+      settings();
+      await refresh();
+      if (!active) return loadSaved();
+    }
+    startup();
+  </script>
+</html>

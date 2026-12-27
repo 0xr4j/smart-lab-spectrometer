@@ -1,0 +1,115 @@
+{
+  "exp_id": "exp_20261227_014917_253592",
+  "title": "ZnO",
+  "analysis": {
+    "baseline_mode": "none",
+    "peak_window_nm": [
+      365.0,
+      395.0
+    ],
+    "notes": ""
+  },
+  "runs": [
+    {
+      "run_id": "run_a25a5659",
+      "mode": "scan",
+      "role": "sample",
+      "status": "failed",
+      "error": "No hardware acquisition callback wired and simulation is disabled",
+      "points": []
+    },
+    {
+      "run_id": "run_a6eb4d5e",
+      "mode": "scan",
+      "role": "sample",
+      "status": "failed",
+      "error": "No hardware acquisition callback wired and simulation is disabled",
+      "points": []
+    },
+    {
+      "run_id": "run_07fb2af8",
+      "mode": "scan",
+      "role": "sample",
+      "status": "completed",
+      "error": null,
+      "points": [
+        {
+          "x": 400.0,
+          "y": 1000.0
+        },
+        {
+          "x": 401.0,
+          "y": 1004.0
+        },
+        {
+          "x": 402.0,
+          "y": 1008.0
+        },
+        {
+          "x": 403.0,
+          "y": 1012.0
+        },
+        {
+          "x": 404.0,
+          "y": 1016.0
+        },
+        {
+          "x": 405.0,
+          "y": 1020.0
+        },
+        {
+          "x": 406.0,
+          "y": 1024.0
+        },
+        {
+          "x": 407.0,
+          "y": 1028.0
+        },
+        {
+          "x": 408.0,
+          "y": 1032.0
+        },
+        {
+          "x": 409.0,
+          "y": 1036.0
+        },
+        {
+          "x": 410.0,
+          "y": 1040.0
+        }
+      ]
+    },
+    {
+      "run_id": "run_cf697a69",
+      "mode": "scan",
+      "role": "sample",
+      "status": "failed",
+      "error": "could not convert string to float: 'COMMAND'",
+      "points": []
+    },
+    {
+      "run_id": "run_b198dbac",
+      "mode": "scan",
+      "role": "sample",
+      "status": "failed",
+      "error": "could not convert string to float: 'COMMAND'",
+      "points": []
+    },
+    {
+      "run_id": "run_281e2718",
+      "mode": "scan",
+      "role": "sample",
+      "status": "failed",
+      "error": "No spectral data tuples received from Motras controller",
+      "points": []
+    },
+    {
+      "run_id": "run_0e303fea",
+      "mode": "scan",
+      "role": "sample",
+      "status": "failed",
+      "error": "No spectral data tuples received from Motras controller",
+      "points": []
+    }
+  ]
+}

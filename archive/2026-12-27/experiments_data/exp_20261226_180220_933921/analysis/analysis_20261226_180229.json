@@ -1,0 +1,18 @@
+{
+  "saved_at": 1798288349.9398005,
+  "analysis_config": {
+    "subtract_background": true,
+    "divide_by_reference": true,
+    "analysis_mode": "absorbance",
+    "wavelength_scale_nm_per_step": 0.1,
+    "wavelength_zero_offset_nm": 0.0,
+    "absorbance_mode": true,
+    "background_run_id": null,
+    "reference_run_id": null,
+    "sample_run_id": "run_350efcad",
+    "epsilon": 1e-06
+  },
+  "computed": {
+    "series": []
+  }
+}

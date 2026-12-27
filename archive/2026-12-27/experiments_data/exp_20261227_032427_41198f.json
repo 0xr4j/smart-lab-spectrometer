@@ -1,0 +1,181 @@
+{
+  "exp_id": "exp_20261227_032427_41198f",
+  "title": "ZnO",
+  "analysis": {
+    "baseline_mode": "none",
+    "peak_window_nm": [
+      365.0,
+      395.0
+    ],
+    "notes": ""
+  },
+  "runs": [
+    {
+      "run_id": "run_459f71de",
+      "mode": "spectrum",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "byref() argument must be a ctypes instance, not 'NoneType'",
+      "points": []
+    },
+    {
+      "run_id": "run_c79c3f16",
+      "mode": "spectrum",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Serial port is not open for hardware acquisition",
+      "points": []
+    },
+    {
+      "run_id": "run_0a913255",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=['<AAS is ready>', '<AAS is ready>', '<AAS is ready>', '<AAS is ready>', '<AAS is ready>']",
+      "points": []
+    },
+    {
+      "run_id": "run_d3a93784",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=['<AAS is ready>', '<AAS is ready>', '<AAS is ready>', '<AAS is ready>', '<AAS is ready>']",
+      "points": []
+    },
+    {
+      "run_id": "run_e578d26b",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=['<AAS is ready>']",
+      "points": []
+    },
+    {
+      "run_id": "run_9a14f994",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=[]",
+      "points": []
+    },
+    {
+      "run_id": "run_c826f3f8",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=[]",
+      "points": []
+    },
+    {
+      "run_id": "run_e7a95170",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=['BUSY', 'READY', '<AAS is ready>', 'BUSY', 'READY']",
+      "points": []
+    },
+    {
+      "run_id": "run_cad9c509",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=['RAD', 'BS', 'EAY', '\\x00Y', 'NKW CMA\\r\\rED']",
+      "points": []
+    },
+    {
+      "run_id": "run_d6e8f30e",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "completed",
+      "phase": "done",
+      "error": null,
+      "points": [
+        {
+          "x": 21.69,
+          "y": 40.0
+        }
+      ]
+    },
+    {
+      "run_id": "run_e8052cbb",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "stopped",
+      "phase": "done",
+      "error": null,
+      "points": []
+    },
+    {
+      "run_id": "run_653b513a",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=['BUSY']",
+      "points": []
+    },
+    {
+      "run_id": "run_e023e985",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "stopped",
+      "phase": "done",
+      "error": null,
+      "points": []
+    },
+    {
+      "run_id": "run_e7dac3f4",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "stopped",
+      "phase": "done",
+      "error": null,
+      "points": []
+    },
+    {
+      "run_id": "run_cf9e5aaf",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=['BUSY']",
+      "points": []
+    },
+    {
+      "run_id": "run_15b48959",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=['READY', 'BUSY', 'READY', 'BUSY', 'READY']",
+      "points": []
+    },
+    {
+      "run_id": "run_818ad072",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=['READY', 'BUSY', 'READY', 'BUSY', 'READY']",
+      "points": []
+    },
+    {
+      "run_id": "run_09e65283",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "stopped",
+      "phase": "done",
+      "error": null,
+      "points": []
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+SMART LAB SPECTROMETER  |  Windows x64
+Mohd Vasim and Raj Jha
+
+FIRST RUN
+
+1. Right-click the ZIP in File Explorer and choose Extract All. Use a
+   writable location such as Documents. Open SmartLab-Windows-x64.
+2. Double-click SmartLab.exe. Keep its console open. The local dashboard
+   opens in your browser. If necessary, open this address on the same PC
+
+   http://127.0.0.1:8000/experiment
+
+3. You can check the installation without connecting any hardware. Look
+   for the saved D2 wide sweep with 8,000 points. These are example data.
+4. For a live connection, identify the spectrometer's USB adapter in
+   Windows Device Manager. You may need its manufacturer's serial driver.
+   Select the actual COM port at 9600 baud and choose Connect. COM12 was
+   the original bench port. Check link queries the controller firmware.
+5. Check the optical setup, approved detector settings, enclosure and
+   calibration before operating the instrument. Lock wavelength moves the
+   motor. A fresh kinetic lock seeks zero first. Start acquisition can
+   also change EHT. A controller reply cannot certify the wavelength.
+6. After saving your run, wait for the instrument to become idle, then
+   disconnect. Press Ctrl+C in the console to exit. Follow the laboratory
+   shutdown procedure separately. Stop is not an emergency cutoff.
+
+CALIBRATION AND DATA
+
+The provisional D2 on BaSO4 reference is built in. No custom calibration
+or previous experiment library is supplied. The journal includes the
+original project's historical measurements and run summaries.
+
+To bring a manual fit from an earlier browser installation, use the
+original browser profile. Choose Use this fit for future runs and then
+Export calibration.json. With the portable app closed, put that file
+beside SmartLab.exe. Back up any old file first. Verify the selected
+profile, anchor values and offset on startup. Check independent
+reference lines before using the fit for quantitative work.
+
+The EXE saves new preferred fits to calibration.json and experiments to
+experiments_data beside the program. To change PCs later, copy the whole
+extracted folder after shutdown. Use a calibration only for the matching
+instrument. The original ZIP does not contain your later changes.
+
+OPTIONAL ARDUINO
+
+Only the external board needs Arduino tooling. Read Guides/CONTROLLER.md
+for libraries, pin assignments and commissioning. Use Arduino IDE with
+Arduino/SmartLabControl/SmartLabControl.ino and the adjacent Config.h.
+Use the separate Uno R3 or classic Nano ATmega328P port at 115200 baud.
+Never flash the spectrometer. The supplied firmware configuration has
+actuator outputs disabled. Arduino/controller.template.json is a disabled
+worksheet. No live equipment limits are supplied.
+
+NOTES
+
+* No Python installation is needed for the EXE. Use a modern browser.
+* Run one server on port 8000. If occupied, close the previous Smart Lab
+  server once idle. A browser tab alone does not stop the service.
+* If a port is busy, check other serial applications. After a failed run
+  verify physical idle before reconnecting. Preserve partial data.
+* Consult local IT policy for unsigned Windows applications.
+* Guides/hand.pdf contains the journal. Its local project links refer
+  to the original computer. Guides/STUDIO.md includes developer notes.
+  Read .md files with a text editor. The original source tree is optional.
+* SHA256SUMS.txt lists file checksums. Keep Licenses with the program.

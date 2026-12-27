@@ -1,0 +1,120 @@
+{
+  "exp_id": "exp_20261227_030517_b14ae4",
+  "title": "ZnO",
+  "analysis": {
+    "baseline_mode": "none",
+    "peak_window_nm": [
+      365.0,
+      395.0
+    ],
+    "notes": ""
+  },
+  "runs": [
+    {
+      "run_id": "run_d4e151ff",
+      "mode": "spectrum",
+      "role": "sample",
+      "status": "failed",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=[]",
+      "points": []
+    },
+    {
+      "run_id": "run_098f9aea",
+      "mode": "spectrum",
+      "role": "sample",
+      "status": "completed",
+      "phase": "done",
+      "error": null,
+      "points": [
+        {
+          "x": 7999.0,
+          "y": 35.0
+        },
+        {
+          "x": 7998.0,
+          "y": 32.0
+        }
+      ]
+    },
+    {
+      "run_id": "run_b752de6a",
+      "mode": "spectrum",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Instrument started but no numeric measurement lines arrived; last lines=[]",
+      "points": []
+    },
+    {
+      "run_id": "run_44410d9b",
+      "mode": "spectrum",
+      "role": "sample",
+      "status": "completed",
+      "phase": "done",
+      "error": null,
+      "points": [
+        {
+          "x": 7999.0,
+          "y": 35.0
+        },
+        {
+          "x": 7998.0,
+          "y": 35.0
+        },
+        {
+          "x": 7997.0,
+          "y": 33.0
+        },
+        {
+          "x": 7996.0,
+          "y": 35.0
+        },
+        {
+          "x": 7995.0,
+          "y": 31.0
+        },
+        {
+          "x": 7994.0,
+          "y": 33.0
+        },
+        {
+          "x": 7993.0,
+          "y": 35.0
+        },
+        {
+          "x": 7992.0,
+          "y": 35.0
+        },
+        {
+          "x": 7991.0,
+          "y": 34.0
+        },
+        {
+          "x": 7990.0,
+          "y": 34.0
+        },
+        {
+          "x": 7989.0,
+          "y": 36.0
+        },
+        {
+          "x": 7988.0,
+          "y": 36.0
+        },
+        {
+          "x": 7987.0,
+          "y": 36.0
+        }
+      ]
+    },
+    {
+      "run_id": "run_2f3300c3",
+      "mode": "spectrum",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "Cannot configure port, something went wrong. Original message: OSError(9, 'The handle is invalid.', None, 6)",
+      "points": []
+    }
+  ]
+}

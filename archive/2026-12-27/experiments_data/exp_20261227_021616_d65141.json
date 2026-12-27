@@ -1,0 +1,13 @@
+{
+  "exp_id": "exp_20261227_021616_d65141",
+  "title": "Motras Live Run",
+  "analysis": {
+    "baseline_mode": "none",
+    "peak_window_nm": [
+      365.0,
+      395.0
+    ],
+    "notes": ""
+  },
+  "runs": []
+}

@@ -1,0 +1,95 @@
+{
+  "exp_id": "exp_20261227_045510_bb0c5d",
+  "title": "Motras Live Run",
+  "analysis": {
+    "baseline_mode": "none",
+    "peak_window_nm": [
+      365.0,
+      395.0
+    ],
+    "notes": ""
+  },
+  "runs": [
+    {
+      "run_id": "run_32223e7c",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "PTHCLG returned control frames (BUSY/READY) without numeric data; check whether your Motras firmware requires a separate read command after READY. last lines=['BUSY']",
+      "points": []
+    },
+    {
+      "run_id": "run_0cd472af",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "PTHCLG returned control frames (BUSY/READY) without numeric data; check whether your Motras firmware requires a separate read command after READY. last lines=['UNKNOWN COMMAND', 'READY', 'BUSY', 'READY', 'BUSY']",
+      "points": []
+    },
+    {
+      "run_id": "run_a874b608",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "PTHCLG returned control frames (BUSY/READY) without numeric data; check whether your Motras firmware requires a separate read command after READY. last lines=['BUSY']",
+      "points": []
+    },
+    {
+      "run_id": "run_997c9133",
+      "mode": "spectrum",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "PTHCLG returned control frames (BUSY/READY) without numeric data; check whether your Motras firmware requires a separate read command after READY. last lines=['BUSY']",
+      "points": []
+    },
+    {
+      "run_id": "run_3cb5561a",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "PTHCLG returned control frames (BUSY/READY) without numeric data; check whether your Motras firmware requires a separate read command after READY. last lines=['BUSY']",
+      "points": []
+    },
+    {
+      "run_id": "run_eba45025",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "PTHCLG returned control frames (BUSY/READY) without numeric data; check whether your Motras firmware requires a separate read command after READY. last lines=['UNKNOWN COMMAND', 'READY', 'BUSY', 'READY', 'BUSY']",
+      "points": []
+    },
+    {
+      "run_id": "run_b41841fc",
+      "mode": "kinetic",
+      "role": "sample",
+      "status": "stopped",
+      "phase": "done",
+      "error": null,
+      "points": []
+    },
+    {
+      "run_id": "run_b8d8d34e",
+      "mode": "spectrum",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "PTHCLG returned control frames (BUSY/READY) without numeric data; check whether your Motras firmware requires a separate read command after READY. last lines=[]",
+      "points": []
+    },
+    {
+      "run_id": "run_7d24da35",
+      "mode": "spectrum",
+      "role": "sample",
+      "status": "failed",
+      "phase": "done",
+      "error": "PTHCLG returned control frames (BUSY/READY) without numeric data; check whether your Motras firmware requires a separate read command after READY. last lines=['BUSY', 'READY']",
+      "points": []
+    }
+  ]
+}

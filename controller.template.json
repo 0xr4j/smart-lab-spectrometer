@@ -1,0 +1,34 @@
+{
+  "identity": "LAB_AVR",
+  "watchdog_and_interlocks_verified": false,
+  "limits": {
+    "light_pct": [
+      null,
+      null
+    ],
+    "temperature_C": [
+      null,
+      null
+    ],
+    "supply_on": [
+      0,
+      1
+    ],
+    "voltage_V": [
+      null,
+      null
+    ],
+    "field_V_cm": [
+      null,
+      null
+    ],
+    "coil_A": [
+      null,
+      null
+    ],
+    "excitation_nm": [
+      null,
+      null
+    ]
+  }
+}

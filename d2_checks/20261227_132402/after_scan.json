@@ -1,0 +1,22 @@
+{
+  "GTMCDT": [
+    "BUSY",
+    "0,0.00000000",
+    "READY"
+  ],
+  "GETRPM": [
+    "BUSY",
+    "0",
+    "READY"
+  ],
+  "GTSLIT": [
+    "BUSY",
+    "9999",
+    "READY"
+  ],
+  "RDABS": [
+    "BUSY",
+    "3,0,0,0,45,0,45",
+    "READY"
+  ]
+}

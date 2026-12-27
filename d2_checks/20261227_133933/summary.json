@@ -1,0 +1,77 @@
+{
+  "requested_steps": [
+    2000,
+    10000
+  ],
+  "order": "descending",
+  "samples": 8000,
+  "first_step": 9999,
+  "last_step": 2000,
+  "source": "COM12, PTHCLG, raw third field",
+  "nominal_nm_per_step": 0.1,
+  "calibration_verified": false,
+  "calibration_written": false,
+  "changed_eht": false,
+  "ready": true,
+  "elapsed_s": 865.525,
+  "peak_step": 3056,
+  "peak_counts": 272,
+  "mean": 77.161625,
+  "minimum": 32,
+  "line_checks": [
+    {
+      "expected_step": 4860,
+      "at_center": 67,
+      "local_max_step": 4843,
+      "local_max_counts": 72,
+      "baseline": 67.0,
+      "central_5_mean": 65.6
+    },
+    {
+      "expected_step": 6561,
+      "at_center": 44,
+      "local_max_step": 6547,
+      "local_max_counts": 48,
+      "baseline": 44.0,
+      "central_5_mean": 44.4
+    }
+  ],
+  "prior_peak_step": 8426,
+  "prior_peak_counts": 81,
+  "current_at_prior_peak": 38,
+  "local_features": [
+    {
+      "max_step": 5191,
+      "max_energy": 82,
+      "baseline": 53.5,
+      "centroid": 5192.52
+    },
+    {
+      "max_step": 6125,
+      "max_energy": 73,
+      "baseline": 62.5,
+      "centroid": 6127.88
+    },
+    {
+      "max_step": 6856,
+      "max_energy": 109,
+      "baseline": 41.0,
+      "centroid": 6858.24
+    }
+  ],
+  "earlier_features": [
+    {
+      "max_step": 7693,
+      "max_energy": 63,
+      "baseline": 54.0,
+      "centroid": 7696.12
+    },
+    {
+      "max_step": 8426,
+      "max_energy": 81,
+      "baseline": 40.0,
+      "centroid": 8425.63
+    }
+  ],
+  "feature_method": "Centroid of positive excess over median background 25-45 steps away, in a +/-16 step window centered at 5192,6125,6857 and previously 7695,8426. Feature matches are provisional."
+}

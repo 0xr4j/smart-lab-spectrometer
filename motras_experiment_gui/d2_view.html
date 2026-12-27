@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D₂ wavelength check · Smart Lab</title><style>
+*{box-sizing:border-box}body{background:#081320;color:#ecf3fa;margin:0;font:15px/1.5 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1440px;margin:auto;padding:18px 3vw 42px}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #26384b;padding-bottom:14px}a{color:#86d5ff;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(23px,2.1vw,32px);letter-spacing:-.025em;line-height:1.1;margin:16px 0 7px}h2{font-size:17px;margin:0 0 8px}p{color:#b4c6d9;margin:4px 0 12px}small,label{font-size:13px;color:#b6c9dc}header b{letter-spacing:.1em;font-size:13px}button,select{font:inherit;font-size:14px;color:#eef6ff;background:#14263a;border:1px solid #38506a;border-radius:7px;padding:7px 11px;cursor:pointer}button:hover,select:hover{border-color:#6dd7e2}button[aria-pressed=true],#play{background:#76e4de;color:#082029;border-color:#76e4de;font-weight:600}button:disabled{opacity:.5}label{display:flex;align-items:center;gap:6px}.card{background:#0e1d30;border:1px solid #263b51;border-radius:13px;padding:16px 20px;margin:14px 0}nav{gap:6px}canvas{width:100%;height:clamp(255px,34vh,450px);display:block;touch-action:pan-y}input[type=range]{flex:1;min-width:100px;accent-color:#78ded8}#readout{color:#c3d6e9;min-height:24px;font-size:14px}.teal{color:#72e6de}.amber{color:#ffc87a}.muted{color:#aabed4}.notice{border:1px solid #725938;background:#30291f;border-radius:20px;padding:4px 12px;color:#ffd195;font-size:13px}.push{margin-left:auto}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.grid .card{margin:0;min-width:0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;text-align:right;border-bottom:1px solid #293c54}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#b2c5d9}#formula{color:#7be0da;font-size:17px;font-weight:600}details{color:#c3d3e4;margin-top:14px}summary{cursor:pointer}footer{margin-top:15px}#play{min-width:104px}.scroll{overflow:auto}@media(max-width:880px){.grid{grid-template-columns:1fr}.push{margin-left:0}.card{padding:12px}.row{gap:8px}}
+</style>
+<main><header><b>SMART LAB &nbsp; / &nbsp; SPECTROMETER</b><span class="notice">Saved scans only · No hardware control</span><a href="/experiment" id="back" target="_top">Experiment Studio ↗</a></header>
+<h1>D₂ wavelength check</h1>
+<p>BaSO₄ reference · 240–800 nm only · 2,032 readings &nbsp; / &nbsp; MOTRAS · 27 Dec 2026</p>
+<div class="row"><label>Scan<select id="scan"><option>13:39 · Unclipped</option><option>14:00 · EHT 600 V</option></select></label>
+<label>Wavelength axis<select id="axis"><option>Fit to uploaded file</option><option>Nominal · step ÷ 10</option><option>Candidate D₂ lines</option></select></label>
+<label>Display<select id="scale"><option>Relative · full band</option><option>Relative · visible region</option><option>Raw · separate axes</option></select></label></div>
+<section class="card">
+<div class="row"><b class="teal">━ MOTRAS</b><b class="amber">━ BaSO₄ file</b><span class="muted" id="legend"></span><span class="push"></span><nav id="windows"></nav></div>
+<canvas id="graph" aria-label="Spectrum overlay with recorded counts and BaSO4 reference signal"></canvas>
+<div id="readout" aria-live="off"></div>
+<div class="row" style="margin-top:9px"><button id="play">Replay</button><button id="end">Full result</button><label>Speed<select id="speed"><option>1×</option><option>10×</option><option selected>50×</option><option>100×</option></select></label><input type="range" min="1" max="8000" value="8000" id="seek" aria-label="Recorded sample"><output id="progress"></output></div>
+<small id="latest"></small></section>
+<div class="grid"><section class="card"><h2>Peak comparison · unclipped scan</h2>
+<div class="scroll"><table><thead><tr><th>Feature</th><th>Step</th><th>File nm</th><th>Axis nm</th><th>Δ nm</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p id="note"></p><small>Δ is the displayed wavelength minus the file wavelength. The middle feature was excluded from the fit.</small></section>
+<section class="card"><h2 id="model">Provisional wavelength mapping</h2><div id="formula"></div><p id="caveat"></p>
+<div class="row"><button id="export">Export comparison CSV</button><button id="refexport">Reference CSV</button></div></section></div>
+<details><summary>How to interpret these results</summary><p>Candidate pairings were chosen by inspecting both spectra. Steps are centroids of positive counts above a local median from 25–45 steps on each side, using ±16 steps. Varying the half-width from 10 to 24 steps gave a middle-feature error of +1.37 to +1.41 nm for the file fit. This is one consistency check, not a certified accuracy estimate.</p>
+<p>The D₂ option maps the two tentative features to 486.0 and 656.1 nm. The file peaks differ from these by −3.820 and −3.148 nm. The two anchor residuals vanish by construction for the file fit. A broad UV maximum may also vary with instrument response. The scan at 600 V reached 4,094 on 2,788 readings and was excluded from fitting.</p>
+<p>Replay uses recorded arrival times starting at the first measurement. Speed changes playback only. Both spectra use separate min–max ranges for relative views. Raw mode uses the left scale for MOTRAS and right for the file. The graph clips both traces to 240–800 nm. Export preserves all instrument steps, with missing reference values left empty. No wavelength changes are sent to the instrument.</p></details>
+<footer><small>Reference file · D2 lamp on BaSO4.txt &nbsp; / &nbsp; Captures · 20261227_133933 and 20261227_140052_eht600</small></footer></main>
+<script>
+const D=PAYLOAD,$=id=>document.getElementById(id),c=$('graph'),g=c.getContext('2d'),ref=D.ref,R=D.report,models=[R.fit,[.1,0],R.d2];
+let low=240,high=800,at=8000,playing=false,clock=0,pointer=null,token=0;
+const model=()=>models[$('axis').selectedIndex],wave=s=>model()[0]*s+model()[1],rows=()=>D.scans[$('scan').selectedIndex],nearest=(list,x)=>{let a=0,b=list.length-1;while(a<b){const i=(a+b)>>1;if(list[i][0]<x)a=i+1;else b=i}return a>0&&Math.abs(list[a-1][0]-x)<Math.abs(list[a][0]-x)?list[a-1]:list[a]};
+function setView(){
+const i=$('axis').selectedIndex,[m,b]=model();
+$('formula').textContent='λ = '+m.toFixed(8)+' × step '+(b<0?'−':'+')+' '+Math.abs(b).toFixed(4)+' nm';
+$('pairs').innerHTML=R.pairs.map(([s,w],j)=>{const v=wave(s),d=v-w;return '<tr><td>'+['Anchor A','Check','Anchor B'][j]+'</td><td>'+s.toFixed(2)+'</td><td>'+w.toFixed(3)+'</td><td>'+v.toFixed(3)+'</td><td class="'+(j===1?'amber':'')+'">'+(d>1e-6?'+':'')+(Math.abs(d)<1e-6?0:d).toFixed(3)+'</td></tr>'}).join('');
+$('caveat').textContent=['Relative alignment to the file only. Shaded regions extend beyond the two anchors. The UV maximum maps to '+wave(3056).toFixed(2)+' nm, versus 296.867 nm in the file.','Assumes 10 steps per nm and zero offset. The controller previously reported a zero wavelength scale.','Uses the physical D₂ lines as tentative assignments. Verify the two peaks independently before calibration.'][i];
+$('note').textContent=$('scan').selectedIndex?'600 V clipped 34.85% of readings. The table retains the earlier, unclipped measurements.':i===0?'The held-out feature differs by +1.396 nm.':'The same three features are shown on this axis.';
+draw()}
+function draw(){
+const W=c.clientWidth,H=c.clientHeight,dpr=devicePixelRatio,raw=$('scale').selectedIndex===2,local=$('scale').selectedIndex===1;
+if(!W)return;
+const list=rows(),left=48,right=W-(raw?56:24),bottom=H-44,top=23,X=v=>left+(v-low)*(right-left)/(high-low),within=x=>x>=low&&x<=high;
+c.width=W*dpr;c.height=H*dpr;g.scale(dpr,dpr);g.font='12px Segoe UI, sans-serif';g.textAlign='center';
+const range=(points,map)=>{const vals=points.filter(p=>local?within(map(p)):map(p)>=240&&map(p)<=800).map(p=>p[1]);const l=Math.min(...vals),h=Math.max(...vals);return [l,Math.max(1,h-l)]};
+const A=range(list,p=>wave(p[0])),B=range(ref,p=>p[0]);
+const Y=(v,a)=>bottom-(bottom-top)*(v-a[0])/a[1];
+if($('axis').selectedIndex!==1){g.fillStyle='#253143';const a=Math.min(right,Math.max(left,X(wave(R.pairs[0][0])))),b=Math.max(left,Math.min(right,X(wave(R.pairs[2][0]))));g.fillRect(left,top,a-left,bottom-top);g.fillRect(b,top,right-b,bottom-top)}
+for(let i=0;i<=4;i++){const y=bottom-(bottom-top)*i/4;g.fillStyle='#32465c';g.fillRect(left,y,right-left,1);g.fillStyle='#83e5de';g.fillText(raw?(A[0]+i*A[1]/4).toFixed(0):i*25+'%',22,y+4);if(raw){g.fillStyle='#ffc87a';g.fillText((B[0]+i*B[1]/4).toFixed(0),W-25,y+4)}}
+let n=W<560?4:8;g.fillStyle='#c6d6e6';for(let i=0;i<=n;i++){const w=low+(high-low)*i/n;g.fillText(+w.toFixed(1),X(w),bottom+16)}
+g.fillText('Wavelength (nm) · '+['file fit','nominal','D₂ candidate fit'][$('axis').selectedIndex],W/2,H-5);
+function trace(arr,a,color,device){
+ g.strokeStyle=color;g.lineWidth=1.4;g.beginPath();
+ for(let i=0;i<(device?at:arr.length);i++){const [x,v]=arr[i],w=device?wave(x):x;if(within(w))g.lineTo(X(w),Y(v,a))}g.stroke()}
+trace(ref,B,'#ffc87a',false);trace(list,A,'#72e6de',true);
+for(const [,w] of R.pairs)if(within(w)){g.strokeStyle='#b4c4d888';g.fillStyle='#e7d7b7';g.setLineDash([3,5]);g.beginPath();g.moveTo(X(w),top);g.lineTo(X(w),bottom);g.stroke();g.setLineDash([]);if(W>520||high-low<100)g.fillText(w.toFixed(2),X(w),14)}
+const last=list[at-1];let w=pointer===null?(within(wave(last[0]))?wave(last[0]):(low+high)/2):low+(high-low)*Math.max(0,Math.min(1,(pointer-left)/(right-left)));
+const j=9999-Math.round((w-model()[1])/model()[0]),p=list[j],q=nearest(ref,w);
+g.fillStyle='#d9e9fc99';g.fillRect(X(w),top,1,bottom-top);
+$('readout').textContent=(p&&j<at?'Step '+p[0]+' · '+wave(p[0]).toFixed(3)+' nm · '+p[1]+' counts':'Awaiting replay at '+w.toFixed(2)+' nm')+'     |     File '+q[0].toFixed(3)+' nm · '+q[1].toFixed(3);
+$('legend').textContent=(raw?'Raw · left / right':local?'Relative · zoom':'Relative · 240–800 nm')+($('axis').selectedIndex===1?'':' · shading = extrapolation');
+$('seek').value=at;$('progress').textContent=at.toLocaleString()+' / 8,000';
+$('latest').textContent=(at===8000?'Full recorded sweep':playing?'Playing saved data':'Paused')+' · step '+last[0]+' · '+last[1]+' counts · '+(last[2]-list[0][2]).toFixed(1)+' s since first reading'+(!within(wave(last[0]))&&at<8000?' · outside visible band':'');
+}
+for(const [name,l,h] of [['240–800',240,800],['UV',240,400],['Anchor A',465,500],['Check',555,595],['Anchor B',635,670]]){
+const el=document.createElement('button');el.textContent=name;el.onclick=()=>{low=l;high=h;pointer=null;for(const b of $('windows').children)b.setAttribute('aria-pressed',b===el);draw()};$('windows').append(el)}
+function pause(){token++;playing=false;$('play').textContent=at===8000?'Replay':'Resume'}
+function play(){if(playing){pause();draw();return}if(at===8000)at=1;const t=++token;playing=true;clock=performance.now();$('play').textContent='Pause';let recorded=rows()[at-1][2];function tick(){
+if(!playing||token!==t)return;const now=performance.now();recorded+=(now-clock)*parseInt($('speed').value)/1000;clock=now;
+while(at<8000&&rows()[at][2]<=recorded)at++;
+if(at===8000)pause();draw();if(playing)setTimeout(tick,60)}
+tick()}
+$('play').onclick=play;$('end').onclick=()=>{at=8000;pause();draw()};
+$('seek').oninput=e=>{at=+e.target.value;pause();draw()};
+$('scan').onchange=()=>{at=8000;pause();setView()};$('axis').onchange=$('scale').onchange=setView;
+c.onpointermove=e=>{pointer=e.offsetX;draw()};c.onpointerleave=()=>{pointer=null;draw()};
+function download(name,lines){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('refexport').onclick=()=>download('BaSO4_240_800.csv',['reference_nm,signal',...ref.map(p=>p.join(','))]);
+$('export').onclick=()=>download('wavelength_comparison.csv',['step,nominal_nm,earlier_counts,600V_counts,file_fit_nm_provisional,D2_fit_nm_provisional,axis_nm,nearest_file_nm,nearest_file_signal,region',...D.scans[0].map(([s,v],j)=>{const w=wave(s),q=w>=ref[0][0]&&w<=ref.at(-1)[0]?nearest(ref,w):['',''];return [s,s/10,v,D.scans[1][j][1],R.fit[0]*s+R.fit[1],R.d2[0]*s+R.d2[1],w,...q,s>=R.pairs[0][0]&&s<=R.pairs[2][0]?'between anchors':'extrapolated'].join(',')})]);
+if(location.protocol==='file:')$('back').hidden=true;
+window.onresize=draw;$('windows').firstChild.click();setView()
+</script></html>

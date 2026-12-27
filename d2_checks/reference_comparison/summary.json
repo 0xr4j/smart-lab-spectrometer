@@ -1,0 +1,64 @@
+{
+  "source": "D2 lamp on BaSO4.txt",
+  "reference_points": 2032,
+  "reference_bounds": [
+    240.103,
+    799.744
+  ],
+  "fit": [
+    0.1025173885933761,
+    -50.14349060191279
+  ],
+  "d2": [
+    0.10211397535739629,
+    -44.228759699396846
+  ],
+  "pairs": [
+    [
+      5192.519024390244,
+      482.18
+    ],
+    [
+      6127.968503937008,
+      576.684
+    ],
+    [
+      6858.304725168756,
+      652.952
+    ]
+  ],
+  "check_error": 1.3958378041670585,
+  "reference_max": [
+    296.867,
+    1435.518
+  ],
+  "raw_max": [
+    3056,
+    272,
+    767.666
+  ],
+  "clipped": 2788,
+  "method": "Candidate peak centroids above a median side background at 25\u201345 steps. Centroid half-width 16 steps. First and last candidate pairs define the file fit. The middle pair is excluded from fitting. All assignments provisional.",
+  "width_sensitivity": [
+    [
+      10,
+      1.4101400337501673
+    ],
+    [
+      12,
+      1.4018317243180718
+    ],
+    [
+      16,
+      1.3958378041670585
+    ],
+    [
+      20,
+      1.3929600456863227
+    ],
+    [
+      24,
+      1.365162342118765
+    ]
+  ]
+}

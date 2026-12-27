@@ -1,0 +1,76 @@
+{
+  "exp_id": "exp_20261226_195936_6f4a61",
+  "title": "ZnO",
+  "instrument": "Smart Lab Spectrometer (Motras)",
+  "author": "Mohd Vasim (PhD Scholar, Smart Lab)",
+  "instrument_mode": "general",
+  "default_lambda": 500.0,
+  "created_at": 1798295376.2311206,
+  "updated_at": 1798295502.0749242,
+  "analysis_config": {
+    "subtract_background": true,
+    "divide_by_reference": true,
+    "analysis_mode": "absorbance",
+    "wavelength_scale_nm_per_step": 0.1,
+    "wavelength_zero_offset_nm": 0.0,
+    "absorbance_mode": true,
+    "background_run_id": "run_16af6885",
+    "reference_run_id": null,
+    "sample_run_id": null,
+    "epsilon": 1e-06
+  },
+  "runs": [
+    {
+      "run_id": "run_16af6885",
+      "kind": "spectrum",
+      "role": "background",
+      "target_lambda": null,
+      "params": {
+        "kind": "spectrum",
+        "role": "background",
+        "start_lambda": 4000.0,
+        "end_lambda": 8000.0,
+        "step_lambda": 1.0,
+        "target_lambda": 5000.0,
+        "eht": 300,
+        "sample_interval_s": 0.25,
+        "duration_s": 30.0,
+        "port": "COM7",
+        "baud": 9600,
+        "eta_s_per_tick": 0.05,
+        "allow_simulation": false
+      },
+      "status": "stopped",
+      "point_count": 423,
+      "created_at": 1798295485.0584798,
+      "updated_at": 1798295494.3193684,
+      "error": null
+    },
+    {
+      "run_id": "run_50914050",
+      "kind": "spectrum",
+      "role": "background",
+      "target_lambda": null,
+      "params": {
+        "kind": "spectrum",
+        "role": "background",
+        "start_lambda": 4000.0,
+        "end_lambda": 8000.0,
+        "step_lambda": 1.0,
+        "target_lambda": 5000.0,
+        "eht": 300,
+        "sample_interval_s": 0.25,
+        "duration_s": 30.0,
+        "port": "COM7",
+        "baud": 9600,
+        "eta_s_per_tick": 0.05,
+        "allow_simulation": true
+      },
+      "status": "stopped",
+      "point_count": 166,
+      "created_at": 1798295498.397033,
+      "updated_at": 1798295502.074923,
+      "error": null
+    }
+  ]
+}
